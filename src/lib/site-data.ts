@@ -60,12 +60,12 @@ export const company = {
 export type NavItem = { label: string; href: string };
 
 export const navItems: NavItem[] = [
-  { label: "Sklep", href: "#sklep" },
-  { label: "Wyposażenie sal", href: "#wyposazenie" },
-  { label: "Ringi i klatki", href: "#ringi" },
-  { label: "Realizacje", href: "#realizacje" },
-  { label: "Poradnik", href: "#poradnik" },
-  { label: "Kontakt", href: "#kontakt" },
+  { label: "Sklep", href: "/sklep" },
+  { label: "Wyposażenie sal", href: "/#wyposazenie" },
+  { label: "Ringi i klatki", href: "/#ringi" },
+  { label: "Realizacje", href: "/#realizacje" },
+  { label: "Poradnik", href: "/#poradnik" },
+  { label: "Kontakt", href: "/#kontakt" },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -99,7 +99,7 @@ export const intents: Intent[] = [
     description: "Worki, rękawice, tarcze i ochraniacze.",
     icon: Dumbbell,
     cta: "Przejdź do sklepu",
-    href: "#sklep",
+    href: "/sklep",
   },
   {
     title: "Wyposażam klub lub salę",

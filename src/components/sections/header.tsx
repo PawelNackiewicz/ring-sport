@@ -25,7 +25,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
       <Container className="flex h-16 items-center justify-between gap-4">
-        <Link href="#" aria-label={`${company.name} — strona główna`}>
+        <Link href="/" aria-label={`${company.name} — strona główna`}>
           <Logo />
         </Link>
 

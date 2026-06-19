@@ -61,7 +61,7 @@ export function Hero() {
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button asChild size="xl">
-              <Link href="#sklep">
+              <Link href="/sklep">
                 Przejdź do sklepu
                 <ArrowRight />
               </Link>
