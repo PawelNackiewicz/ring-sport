@@ -5,7 +5,8 @@ import { ArrowRight, Ruler } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
 import { heroTrust, company } from "@/lib/site-data";
-import heroImage from "../../../public/ring-hero.png";
+import heroImageDark from "../../../public/ring-hero.png";
+import heroImageLight from "../../../public/ring-hero-light.png";
 
 export function Hero() {
   // The photo already conveys place, so drop the standalone location chip.
@@ -13,26 +14,35 @@ export function Hero() {
 
   return (
     <section className="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden border-b border-border">
-      {/* Full-bleed hero photograph */}
+      {/* Full-bleed hero photograph — swaps with the theme. Only the visible one
+          loads: the hidden (display:none) image is skipped by lazy loading. */}
       <Image
-        src={heroImage}
+        src={heroImageLight}
         alt="Hala treningowa Ring-Sport z profesjonalnym ringiem bokserskim"
         fill
-        preload
         placeholder="blur"
         sizes="100vw"
-        className="-z-20 object-cover object-[62%_50%]"
+        className="-z-20 object-cover object-[62%_50%] dark:hidden"
+      />
+      <Image
+        src={heroImageDark}
+        alt="Hala treningowa Ring-Sport z profesjonalnym ringiem bokserskim"
+        fill
+        placeholder="blur"
+        sizes="100vw"
+        className="hidden -z-20 object-cover object-[62%_50%] dark:block"
       />
 
       {/* Legibility scrim — darkest on the left where the copy sits */}
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-background/95 via-background/65 to-background/5" />
       {/* Vertical grounding — fades into the page below and softens the top */}
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-background via-transparent to-background/35" />
-      {/* Brand atmosphere — faint red glow toward the ring */}
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_82%_18%,oklch(0.585_0.214_23.5/0.16),transparent_60%)]" />
+      {/* Brand atmosphere — faint red glow toward the ring. Softened in light
+          mode, where red over a bright photo reads much stronger. */}
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_82%_18%,oklch(0.585_0.214_23.5/0.16),transparent_60%)] opacity-50 dark:opacity-100" />
 
       <Container className="py-20 sm:py-24">
-        <div className="flex max-w-2xl flex-col gap-7">
+        <div className="text-foreground flex max-w-2xl flex-col gap-7">
           <span className="kicker flex items-center gap-2 text-primary">
             <span className="inline-block h-px w-6 bg-primary" />
             {company.tagline}

@@ -1,37 +1,27 @@
+import Image from "next/image";
+
 import { cn } from "@/lib/utils";
+import { company } from "@/lib/site-data";
+import logoMark from "../../../public/ring-log.png";
 
 /**
- * Ring-Sport wordmark with a geometric "ring corner" mark.
- * Swap the SVG mark for a real logo asset when available.
+ * Ring-Sport logo. The artwork uses black ring posts that read fine on light
+ * surfaces but would vanish on the dark theme, so a white chip is applied only
+ * in dark mode to keep the mark legible everywhere.
  */
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cn("flex items-center gap-2.5", className)}>
-      <span
-        aria-hidden
-        className="relative grid size-9 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="size-5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2.4}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          {/* ring ropes / corner post motif */}
-          <path d="M4 5h16" />
-          <path d="M4 12h16" />
-          <path d="M5 5v14" />
-          <path d="M19 5v14" />
-        </svg>
-      </span>
-      <span className="font-display text-lg leading-none tracking-wide">
-        <span className="font-bold uppercase">Ring</span>
-        <span className="text-primary font-bold">-</span>
-        <span className="font-bold uppercase text-muted-foreground">Sport</span>
-      </span>
+    <span
+      className={cn(
+        "inline-flex w-fit items-center justify-center rounded-lg px-2.5 py-2 dark:bg-white dark:shadow-sm",
+        className,
+      )}
+    >
+      <Image
+        src={logoMark}
+        alt={`${company.name} — logo`}
+        className="h-8 w-auto"
+      />
     </span>
   );
 }

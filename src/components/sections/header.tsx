@@ -16,6 +16,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Container } from "@/components/shared/container";
 import { Logo } from "@/components/shared/logo";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { navItems, company } from "@/lib/site-data";
 
 export function Header() {
@@ -42,6 +43,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Button asChild className="hidden sm:inline-flex">
             <Link href="#kontakt">Wyceń projekt</Link>
           </Button>
