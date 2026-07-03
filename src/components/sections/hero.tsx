@@ -1,7 +1,7 @@
-import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Ruler } from "lucide-react";
+import { ArrowRight, DraftingCompass, Ruler } from "lucide-react";
 
+import { LocaleLink as Link } from "@/components/shared/locale-link";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
 import { heroTrust, company } from "@/lib/site-data";
@@ -59,11 +59,22 @@ export function Hero() {
             i profesjonalnych aren walki.
           </p>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Button asChild size="xl">
               <Link href="/sklep">
                 Przejdź do sklepu
                 <ArrowRight />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="xl"
+              variant="outline"
+              className="border-primary/60 bg-background/30 text-primary backdrop-blur-sm hover:bg-primary/10 hover:text-primary"
+            >
+              <Link href="/konfigurator">
+                <DraftingCompass />
+                Zaprojektuj swój ring
               </Link>
             </Button>
             <Button

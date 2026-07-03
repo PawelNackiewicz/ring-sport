@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
 
+import { LocaleLink as Link } from "@/components/shared/locale-link";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { ProductImage } from "@/components/shared/product-image";

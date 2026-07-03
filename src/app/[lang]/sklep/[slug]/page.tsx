@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Check, ChevronRight, Phone, X } from "lucide-react";
 
+import { LocaleLink as Link } from "@/components/shared/locale-link";
 import { Header } from "@/components/sections/header";
 import { Footer } from "@/components/sections/footer";
 import { Container } from "@/components/shared/container";

@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { ArrowRight, Clock, ArrowUpRight } from "lucide-react";
 
+import { LocaleLink as Link } from "@/components/shared/locale-link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";

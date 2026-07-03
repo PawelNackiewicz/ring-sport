@@ -134,3 +134,11 @@
 @utility grain-overlay {
   position: relative;
 }
+
+/* Hide the scrollbar but keep the element scrollable (e.g. stepper rail) */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

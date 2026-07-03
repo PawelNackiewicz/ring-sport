@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Menu, PhoneCall } from "lucide-react";
+
+import { LocaleLink as Link } from "@/components/shared/locale-link";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -17,6 +18,8 @@ import { Separator } from "@/components/ui/separator";
 import { Container } from "@/components/shared/container";
 import { Logo } from "@/components/shared/logo";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { LanguageSwitcher } from "@/components/shared/language-switcher";
+import { CartButton } from "@/components/shop/cart-button";
 import { navItems, company } from "@/lib/site-data";
 
 export function Header() {
@@ -43,7 +46,9 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           <ThemeToggle />
+          <CartButton />
           <Button asChild className="hidden sm:inline-flex">
             <Link href="#kontakt">Wyceń projekt</Link>
           </Button>

@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, DraftingCompass } from "lucide-react";
 
+import { LocaleLink as Link } from "@/components/shared/locale-link";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -60,11 +60,17 @@ export function RingsAndCages() {
             })}
           </ul>
 
-          <div>
+          <div className="flex flex-wrap gap-3">
             <Button asChild size="xl">
               <Link href="#kontakt">
                 Poproś o wycenę
                 <ArrowRight />
+              </Link>
+            </Button>
+            <Button asChild size="xl" variant="outline">
+              <Link href="/konfigurator">
+                <DraftingCompass />
+                Zaprojektuj swój ring
               </Link>
             </Button>
           </div>

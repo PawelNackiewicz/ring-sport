@@ -61,6 +61,7 @@ export type NavItem = { label: string; href: string };
 
 export const navItems: NavItem[] = [
   { label: "Sklep", href: "/sklep" },
+  { label: "Konfigurator", href: "/konfigurator" },
   { label: "Wyposażenie sal", href: "/#wyposazenie" },
   { label: "Ringi i klatki", href: "/#ringi" },
   { label: "Realizacje", href: "/#realizacje" },
