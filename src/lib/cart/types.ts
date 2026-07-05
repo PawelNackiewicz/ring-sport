@@ -6,6 +6,7 @@
 /*  session; `CartItem` is shaped so line items can be posted as-is.          */
 /* -------------------------------------------------------------------------- */
 
+import type { BagConfiguratorState } from "@/lib/bag-configurator/types";
 import type {
   RingConfiguratorState,
   SummaryRow,
@@ -16,14 +17,23 @@ import type {
  * A discriminated union so future configurators (mats, bag racks, …) can add
  * their own `kind` without touching cart logic.
  */
-export type CartItemConfiguration = {
-  kind: "custom-ring";
-  /** Bump when RingConfiguratorState changes shape. */
-  version: 1;
-  state: RingConfiguratorState;
-  /** Human-readable selection, for cart UI / order e-mails. */
-  summary: SummaryRow[];
-};
+export type CartItemConfiguration =
+  | {
+      kind: "custom-ring";
+      /** Bump when RingConfiguratorState changes shape. */
+      version: 1;
+      state: RingConfiguratorState;
+      /** Human-readable selection, for cart UI / order e-mails. */
+      summary: SummaryRow[];
+    }
+  | {
+      kind: "custom-bag";
+      /** Bump when BagConfiguratorState changes shape. */
+      version: 1;
+      state: BagConfiguratorState;
+      /** Human-readable selection, for cart UI / order e-mails. */
+      summary: SummaryRow[];
+    };
 
 export type CartItem = {
   /** Unique line-item id (one per add-to-cart, configs are never merged). */

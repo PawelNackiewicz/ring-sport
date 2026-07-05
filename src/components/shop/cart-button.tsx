@@ -158,11 +158,17 @@ export function CartButton() {
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
             <ShoppingCart className="size-10 text-muted-foreground/40" />
             <p className="max-w-55 text-sm leading-relaxed text-muted-foreground">
-              Dodaj produkty ze sklepu albo zaprojektuj ring w konfiguratorze.
+              Dodaj produkty ze sklepu albo zaprojektuj ring lub worek w
+              konfiguratorze.
             </p>
             <SheetClose asChild>
               <Button asChild variant="outline">
                 <Link href="/konfigurator">Zaprojektuj swój ring</Link>
+              </Button>
+            </SheetClose>
+            <SheetClose asChild>
+              <Button asChild variant="outline">
+                <Link href="/konfigurator-worka">Zaprojektuj swój worek</Link>
               </Button>
             </SheetClose>
           </div>
