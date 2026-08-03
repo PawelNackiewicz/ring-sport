@@ -15,6 +15,15 @@ export function isLocale(value: string | undefined): value is Locale {
   return value !== undefined && (locales as readonly string[]).includes(value);
 }
 
+/**
+ * Narrow a route param to a `Locale`.
+ * Next types generated `params` as `{ lang: string }`, so pages that need the
+ * literal union go through here rather than casting.
+ */
+export function asLocale(value: string | undefined): Locale {
+  return isLocale(value) ? value : defaultLocale;
+}
+
 /** First path segment as a Locale, falling back to the default. */
 export function localeFromPathname(pathname: string): Locale {
   const segment = pathname.split("/")[1];
