@@ -1,8 +1,14 @@
 /* -------------------------------------------------------------------------- */
-/*  Ring configurator → cart line item                                        */
+/*  Ring configurator → cart line                                             */
+/*                                                                            */
+/*  Pure and isomorphic. The SERVER calls this when accepting                 */
+/*  `POST /api/cart/custom-items`, so the name, the label and above all the   */
+/*  price are derived from the posted state instead of being trusted from the */
+/*  client. The wizard only ever sends `state`.                               */
 /* -------------------------------------------------------------------------- */
 
-import type { CartItem } from "@/lib/cart/types";
+import type { CustomLine } from "@/lib/db/types";
+import { toGrosze } from "@/lib/shop/money";
 
 import { fightAreaLabel } from "./defaults";
 import { optionLabel, platformHeightOptions } from "./options";
@@ -14,13 +20,13 @@ import type { RingConfiguratorState } from "./types";
 export const CUSTOM_RING_PRODUCT_ID = "custom-ring";
 
 /**
- * Serialize the finished configuration into a cart line item.
- * The full state travels as `configuration` metadata, so the backend order
- * (TODO: POST /api/orders) receives the exact factory spec.
+ * Serialize the finished configuration into a cart line.
+ * The full state travels as `configuration` metadata, so an order placed later
+ * carries the exact factory spec.
  */
-export function configurationToCartItem(
+export function configurationToCartLine(
   state: RingConfiguratorState,
-): CartItem {
+): CustomLine {
   const isCage = state.equipmentType.equipmentType === "mma_cage";
   const estimate = estimatePrice(state);
 
@@ -33,14 +39,10 @@ export function configurationToCartItem(
         ).toLowerCase()}`;
 
   return {
-    id: crypto.randomUUID(),
-    productId: CUSTOM_RING_PRODUCT_ID,
     name: isCage ? "Klatka MMA na wymiar" : "Ring bokserski na wymiar",
     variantLabel: `${fightAreaLabel(state.dimensions)} · ${heightLabel}`,
-    // Mock estimate — flagged so the UI can label it as indicative.
-    unitPrice: estimate.total,
-    isEstimate: true,
-    quantity: 1,
+    // Mock estimate, converted to grosze. Flagged downstream as indicative.
+    unitPrice: toGrosze(estimate.total),
     href: "/konfigurator",
     configuration: {
       kind: "custom-ring",

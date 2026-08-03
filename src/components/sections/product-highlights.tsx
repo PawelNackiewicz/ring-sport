@@ -5,11 +5,16 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ProductCard } from "@/components/shop/product-card";
-import { getFeaturedProducts, listCategories } from "@/lib/products/service";
+import { categoriesRepo, productsRepo } from "@/lib/db/repositories/products";
 
-export function ProductHighlights() {
-  const featured = getFeaturedProducts().slice(0, 6);
-  const categories = listCategories();
+/** Cards in the grid — kept in step with the 3-column layout below. */
+const FEATURED_COUNT = 6;
+
+export async function ProductHighlights() {
+  const [featured, categories] = await Promise.all([
+    productsRepo.findFeatured(FEATURED_COUNT),
+    categoriesRepo.list(),
+  ]);
 
   return (
     <section id="sklep" className="scroll-mt-20 border-y border-border bg-card/30 py-16 sm:py-20">
@@ -45,7 +50,7 @@ export function ProductHighlights() {
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((product, index) => (
-            <ProductCard key={product.id} product={product} priority={index < 3} />
+            <ProductCard key={product.id} product={product} eager={index < 3} />
           ))}
         </div>
       </Container>

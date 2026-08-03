@@ -1,8 +1,7 @@
-"use client";
-
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { LocaleLink as Link } from "@/components/shared/locale-link";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /** Build a compact page list with `…` gaps around the current page. */
@@ -23,33 +22,41 @@ function buildPages(current: number, total: number): (number | "ellipsis")[] {
   return result;
 }
 
+/**
+ * Link-based pagination: every page is a real href, so pages are shareable and
+ * the back button behaves. Server Component — ships no client JS.
+ */
 export function ShopPagination({
   page,
   totalPages,
-  onPageChange,
+  hrefFor,
 }: {
   page: number;
   totalPages: number;
-  onPageChange: (next: number) => void;
+  /** Build the href for a page number, preserving the active filters. */
+  hrefFor: (page: number) => string;
 }) {
   if (totalPages <= 1) return null;
 
   const pages = buildPages(page, totalPages);
+  const disabled = "pointer-events-none opacity-50";
 
   return (
     <nav
       aria-label="Paginacja produktów"
       className="flex items-center justify-center gap-1.5"
     >
-      <Button
-        variant="outline"
-        size="icon"
-        onClick={() => onPageChange(page - 1)}
-        disabled={page <= 1}
+      <Link
+        href={hrefFor(page - 1)}
         aria-label="Poprzednia strona"
+        aria-disabled={page <= 1 || undefined}
+        className={cn(
+          buttonVariants({ variant: "outline", size: "icon" }),
+          page <= 1 && disabled,
+        )}
       >
         <ChevronLeft className="size-4" />
-      </Button>
+      </Link>
 
       {pages.map((entry, index) =>
         entry === "ellipsis" ? (
@@ -61,29 +68,36 @@ export function ShopPagination({
             …
           </span>
         ) : (
-          <Button
+          <Link
             key={entry}
-            variant={entry === page ? "default" : "outline"}
-            size="icon"
-            onClick={() => onPageChange(entry)}
+            href={hrefFor(entry)}
             aria-label={`Strona ${entry}`}
             aria-current={entry === page ? "page" : undefined}
-            className={cn("font-display", entry === page && "pointer-events-none")}
+            className={cn(
+              buttonVariants({
+                variant: entry === page ? "default" : "outline",
+                size: "icon",
+              }),
+              "font-display",
+              entry === page && "pointer-events-none",
+            )}
           >
             {entry}
-          </Button>
+          </Link>
         ),
       )}
 
-      <Button
-        variant="outline"
-        size="icon"
-        onClick={() => onPageChange(page + 1)}
-        disabled={page >= totalPages}
+      <Link
+        href={hrefFor(page + 1)}
         aria-label="Następna strona"
+        aria-disabled={page >= totalPages || undefined}
+        className={cn(
+          buttonVariants({ variant: "outline", size: "icon" }),
+          page >= totalPages && disabled,
+        )}
       >
         <ChevronRight className="size-4" />
-      </Button>
+      </Link>
     </nav>
   );
 }

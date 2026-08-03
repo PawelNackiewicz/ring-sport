@@ -1,9 +1,9 @@
 /* -------------------------------------------------------------------------- */
-/*  Cart — domain types                                                       */
+/*  Cart — configuration payload                                              */
 /*                                                                            */
-/*  First cart implementation for the prototype: client-side, persisted in    */
-/*  localStorage. TODO(backend): sync with a server-side cart / checkout      */
-/*  session; `CartItem` is shaped so line items can be posted as-is.          */
+/*  The cart itself now lives on the server; see `lib/db/types.ts` for `Cart`, */
+/*  `CartItem` and `CartView`. What stays here is the serialized configurator  */
+/*  state attached to a made-to-order line, which both sides need to know.     */
 /* -------------------------------------------------------------------------- */
 
 import type { BagConfiguratorState } from "@/lib/bag-configurator/types";
@@ -23,7 +23,7 @@ export type CartItemConfiguration =
       /** Bump when RingConfiguratorState changes shape. */
       version: 1;
       state: RingConfiguratorState;
-      /** Human-readable selection, for cart UI / order e-mails. */
+      /** Human-readable selection, for the cart UI and the order record. */
       summary: SummaryRow[];
     }
   | {
@@ -31,28 +31,6 @@ export type CartItemConfiguration =
       /** Bump when BagConfiguratorState changes shape. */
       version: 1;
       state: BagConfiguratorState;
-      /** Human-readable selection, for cart UI / order e-mails. */
+      /** Human-readable selection, for the cart UI and the order record. */
       summary: SummaryRow[];
     };
-
-export type CartItem = {
-  /** Unique line-item id (one per add-to-cart, configs are never merged). */
-  id: string;
-  /** Catalog product id, or a synthetic id for configured products. */
-  productId: string;
-  name: string;
-  /** Short second line under the name, e.g. "20 × 20 ft · podest 90 cm". */
-  variantLabel?: string;
-  /** Unit price in PLN; `null` when priced on request. */
-  unitPrice: number | null;
-  /** True when `unitPrice` is a non-binding estimate (e.g. configurator). */
-  isEstimate: boolean;
-  quantity: number;
-  /** Where clicking the item navigates (product page or configurator). */
-  href?: string;
-  configuration?: CartItemConfiguration;
-};
-
-export type Cart = {
-  items: CartItem[];
-};

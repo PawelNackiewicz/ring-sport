@@ -4,18 +4,24 @@ import { useState } from "react";
 
 import { ProductImage } from "@/components/shared/product-image";
 import { cn } from "@/lib/utils";
-import type { ProductImage as ProductImageType } from "@/lib/products/types";
 
-export function ProductGallery({ images }: { images: ProductImageType[] }) {
+export function ProductGallery({
+  images,
+  productName,
+}: {
+  /** Image paths under `/public`, as stored on the product. */
+  images: string[];
+  productName: string;
+}) {
   const [active, setActive] = useState(0);
   const current = images[active] ?? images[0];
 
   return (
     <div className="flex flex-col gap-3">
       <ProductImage
-        src={current.url}
-        alt={current.alt}
-        priority
+        src={current}
+        alt={productName}
+        eager
         sizes="(max-width: 1024px) 100vw, 50vw"
         className="aspect-[4/3] w-full rounded-xl border border-border"
       />
@@ -23,7 +29,7 @@ export function ProductGallery({ images }: { images: ProductImageType[] }) {
       {images.length > 1 ? (
         <ul className="grid grid-cols-4 gap-3">
           {images.map((image, index) => (
-            <li key={image.url + index}>
+            <li key={`${image}-${index}`}>
               <button
                 type="button"
                 onClick={() => setActive(index)}
@@ -37,8 +43,8 @@ export function ProductGallery({ images }: { images: ProductImageType[] }) {
                 )}
               >
                 <ProductImage
-                  src={image.url}
-                  alt={image.alt}
+                  src={image}
+                  alt={`${productName} — zdjęcie ${index + 1}`}
                   sizes="120px"
                   className="aspect-[4/3] w-full"
                 />

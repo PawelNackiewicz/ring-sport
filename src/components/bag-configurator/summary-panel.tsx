@@ -30,7 +30,7 @@ import {
 } from "@/lib/bag-configurator/options";
 import { estimateBagPrice } from "@/lib/bag-configurator/pricing";
 import { effectiveWeightKg } from "@/lib/bag-configurator/weight";
-import { formatPLN } from "@/lib/products/format";
+import { formatPln } from "@/lib/shop/money";
 
 function ColorDot({ hex, label }: { hex: string; label: string }) {
   return (
@@ -116,7 +116,7 @@ export function BagSummaryContent() {
               className="flex items-baseline justify-between gap-3 text-xs"
             >
               <span className="text-muted-foreground">{line.label}</span>
-              <span className="shrink-0 font-mono">{formatPLN(line.amount)}</span>
+              <span className="shrink-0 font-mono">{formatPln(line.amount)}</span>
             </li>
           ))}
         </ul>
@@ -125,7 +125,7 @@ export function BagSummaryContent() {
       <div className="rounded-lg border border-primary/30 bg-primary/[0.05] p-4">
         <p className="kicker text-primary">Szacunkowa wycena</p>
         <p className="mt-1 font-display text-3xl font-bold tracking-tight">
-          {formatPLN(estimate.total)}
+          {formatPln(estimate.total)}
         </p>
         <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
           Wycena poglądowa. Ostateczną ofertę przygotujemy po konsultacji
@@ -177,7 +177,7 @@ export function BagMobileSummaryBar() {
             Szacunkowa wycena
           </p>
           <p className="font-display text-xl font-bold">
-            {formatPLN(estimate.total)}
+            {formatPln(estimate.total)}
           </p>
         </div>
         <Sheet>

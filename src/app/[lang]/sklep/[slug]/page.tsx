@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check, ChevronRight, Phone, X } from "lucide-react";
+import { ArrowLeft, ChevronRight, Phone } from "lucide-react";
 
 import { LocaleLink as Link } from "@/components/shared/locale-link";
 import { Header } from "@/components/sections/header";
@@ -9,17 +9,32 @@ import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { AddToCart } from "@/components/shop/add-to-cart";
 import { ProductGallery } from "@/components/shop/product-gallery";
 import { ProductCard } from "@/components/shop/product-card";
-import { formatPLN, priceLabel } from "@/lib/products/format";
-import { products } from "@/lib/products/data";
-import { getCategoryBySlug, getProductBySlug } from "@/lib/products/service";
+import { QuoteSheet } from "@/components/shop/quote-sheet";
+import { categoriesRepo, productsRepo } from "@/lib/db/repositories/products";
+import { formatPrice } from "@/lib/shop/money";
+import {
+  descriptionParagraphs,
+  displayTags,
+  priceLabel,
+  stockState,
+} from "@/lib/shop/product-display";
+import { amountToFreeShipping, SHIPPING } from "@/lib/shop/shipping";
 import { company } from "@/lib/site-data";
-import type { Product } from "@/lib/products/types";
 
-// Prerender every product page at build time — the catalog is static.
-export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
+/** Same-category suggestions shown at the bottom. */
+const RELATED_COUNT = 4;
+
+/**
+ * Prerender every product page at build time — the catalog is static, so there
+ * is no reason to render these per request. Combined with the locale params
+ * from the `[lang]` layout this covers the whole catalog in every language.
+ */
+export async function generateStaticParams() {
+  const slugs = await productsRepo.listSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -28,8 +43,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await productsRepo.findBySlug(slug);
   if (!product) return { title: "Produkt nie znaleziony — Ring-Sport" };
+
   return {
     title: `${product.name} — Ring-Sport`,
     description: product.shortDescription,
@@ -42,13 +58,23 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+
+  const product = await productsRepo.findBySlug(slug);
   if (!product) notFound();
 
-  const category = getCategoryBySlug(product.categorySlug);
-  const related = product.relatedSlugs
-    .map((relatedSlug) => getProductBySlug(relatedSlug))
-    .filter((item): item is Product => item !== null);
+  const [category, related] = await Promise.all([
+    categoriesRepo.findBySlug(product.categorySlug),
+    productsRepo.findRelated(product, RELATED_COUNT),
+  ]);
+
+  const isQuote = product.pricingMode === "quote";
+  const stock = stockState(product);
+  const tags = displayTags(product);
+  const paragraphs = descriptionParagraphs(product);
+  const attributes = Object.entries(product.attributes);
+
+  const missingForFreeShipping =
+    product.price === null ? 0 : amountToFreeShipping(product.price);
 
   return (
     <>
@@ -80,14 +106,22 @@ export default async function ProductPage({
 
           {/* Overview */}
           <div className="grid gap-10 lg:grid-cols-2">
-            <ProductGallery images={product.images} />
+            <ProductGallery images={product.images} productName={product.name} />
 
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-3">
-                {product.badge ? (
-                  <Badge variant="secondary" className="uppercase tracking-wide">
-                    {product.badge}
-                  </Badge>
+                {tags.length > 0 ? (
+                  <div className="flex flex-wrap gap-2">
+                    {tags.map((tag) => (
+                      <Badge
+                        key={tag}
+                        variant="secondary"
+                        className="uppercase tracking-wide"
+                      >
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
                 ) : null}
                 <h1 className="font-display text-3xl font-bold uppercase leading-[1.05] tracking-tight sm:text-4xl">
                   {product.name}
@@ -97,102 +131,127 @@ export default async function ProductPage({
                 </p>
               </div>
 
-              <div className="flex items-baseline gap-2">
-                <span className="font-display text-3xl font-bold">
-                  {priceLabel(product)}
-                </span>
-                {product.priceOnRequest ? (
-                  <span className="text-sm text-muted-foreground">
-                    — produkcja na wymiar
+              {/* Price */}
+              <div className="flex flex-col gap-1.5">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span
+                    className={
+                      isQuote
+                        ? "font-display text-2xl font-bold text-primary"
+                        : "font-display text-3xl font-bold"
+                    }
+                  >
+                    {priceLabel(product)}
                   </span>
+                  <span className="text-sm text-muted-foreground">
+                    {isQuote
+                      ? "— produkcja na wymiar, wycena indywidualna"
+                      : "z VAT"}
+                  </span>
+                </div>
+
+                {!isQuote ? (
+                  <p className="text-sm text-muted-foreground">
+                    {missingForFreeShipping === 0
+                      ? "Dostawa gratis."
+                      : `Dostawa ${formatPrice(SHIPPING.flatRate)} — gratis od ${formatPrice(SHIPPING.freeFrom)}.`}
+                  </p>
                 ) : null}
               </div>
 
-              {/* Variants */}
-              <div className="flex flex-col gap-3">
-                <h2 className="kicker text-muted-foreground">
-                  {product.variants.length > 1 ? "Warianty" : "Wariant"}
-                </h2>
-                <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border">
-                  {product.variants.map((variant) => (
-                    <li
-                      key={variant.id}
-                      className="flex items-center justify-between gap-4 px-4 py-3"
-                    >
-                      <div className="flex flex-col gap-1">
-                        <span className="text-sm font-medium">{variant.label}</span>
-                        <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                          <span className="font-mono">{variant.sku}</span>
-                          <span className="inline-flex items-center gap-1">
-                            {variant.inStock ? (
-                              <>
-                                <Check className="size-3 text-primary" />
-                                Dostępny
-                              </>
-                            ) : (
-                              <>
-                                <X className="size-3" />
-                                Na zamówienie
-                              </>
-                            )}
-                          </span>
-                        </span>
-                      </div>
-                      <span className="shrink-0 font-display text-base font-semibold">
-                        {variant.priceOnRequest || variant.price === null
-                          ? "Na zapytanie"
-                          : formatPLN(variant.price)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+              {/* Availability + SKU */}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                <span
+                  className={
+                    stock.available
+                      ? "font-medium text-primary"
+                      : "font-medium text-muted-foreground"
+                  }
+                >
+                  {stock.label}
+                </span>
+                <span className="font-mono text-xs text-muted-foreground">
+                  SKU {product.sku}
+                </span>
               </div>
 
-              <div className="flex flex-wrap gap-3">
-                <Button asChild size="lg">
-                  <Link href="/#kontakt">
-                    <Phone className="size-4" />
-                    Zapytaj o produkt
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <a href={company.phoneHref}>{company.phone}</a>
-                </Button>
-              </div>
+              {/* Primary action: buy, or ask for a quote */}
+              {isQuote ? (
+                <div className="flex flex-col gap-3">
+                  <div className="flex flex-wrap gap-3">
+                    <QuoteSheet
+                      productId={product.id}
+                      productName={product.name}
+                      defaultType={
+                        product.categorySlug === "klatki-mma" ? "klatka" : "ring"
+                      }
+                      trigger={
+                        <Button size="lg">
+                          <Phone className="size-4" />
+                          Zapytaj o wycenę
+                        </Button>
+                      }
+                    />
+                    <Button asChild size="lg" variant="outline">
+                      <a href={company.phoneHref}>{company.phone}</a>
+                    </Button>
+                  </div>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    Możesz też złożyć wstępną specyfikację w{" "}
+                    <Link
+                      href="/konfigurator"
+                      className="font-medium text-foreground underline underline-offset-4"
+                    >
+                      konfiguratorze
+                    </Link>{" "}
+                    — przygotujemy wycenę na jej podstawie.
+                  </p>
+                </div>
+              ) : (
+                <AddToCart productId={product.id} stock={product.stock} />
+              )}
             </div>
           </div>
 
-          {/* Description + specs */}
+          {/* Description + attributes */}
           <div className="mt-14 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div className="flex flex-col gap-4">
               <h2 className="font-display text-xl font-semibold uppercase tracking-tight">
                 Opis
               </h2>
-              <p className="leading-relaxed text-muted-foreground">
-                {product.description}
-              </p>
+              <div className="flex flex-col gap-4">
+                {paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="leading-relaxed text-muted-foreground">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </div>
 
-            <div className="flex flex-col gap-4">
-              <h2 className="font-display text-xl font-semibold uppercase tracking-tight">
-                Specyfikacja
-              </h2>
-              <dl className="overflow-hidden rounded-xl border border-border">
-                {product.specs.map((spec, index) => (
-                  <div
-                    key={spec.label}
-                    className={
-                      index % 2 === 0
-                        ? "flex justify-between gap-4 px-4 py-3 bg-card/40"
-                        : "flex justify-between gap-4 px-4 py-3"
-                    }
-                  >
-                    <dt className="text-sm text-muted-foreground">{spec.label}</dt>
-                    <dd className="text-right text-sm font-medium">{spec.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            {attributes.length > 0 ? (
+              <div className="flex flex-col gap-4">
+                <h2 className="font-display text-xl font-semibold uppercase tracking-tight">
+                  Specyfikacja
+                </h2>
+                <dl className="overflow-hidden rounded-xl border border-border">
+                  {attributes.map(([label, value], index) => (
+                    <div
+                      key={label}
+                      className={
+                        index % 2 === 0
+                          ? "flex justify-between gap-4 bg-card/40 px-4 py-3"
+                          : "flex justify-between gap-4 px-4 py-3"
+                      }
+                    >
+                      <dt className="text-sm capitalize text-muted-foreground">
+                        {label}
+                      </dt>
+                      <dd className="text-right text-sm font-medium">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ) : null}
           </div>
 
           {/* Related */}
@@ -203,7 +262,7 @@ export default async function ProductPage({
                 <h2 className="font-display text-2xl font-bold uppercase tracking-tight">
                   Powiązane produkty
                 </h2>
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                   {related.map((item) => (
                     <ProductCard key={item.id} product={item} />
                   ))}
