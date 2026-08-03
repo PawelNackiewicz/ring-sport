@@ -1,0 +1,1211 @@
+[
+  {
+    "id": "prd_001",
+    "slug": "worek-bokserski-super-160x40-50kg",
+    "name": "Worek bokserski Super 160 x 40 cm 50 kg",
+    "shortDescription": "Ciężki worek treningowy 160 x 40 cm o wadze 50 kg, przeznaczony do intensywnej pracy w klubie.",
+    "description": "Worek Super to podstawowy worek treningowy w naszej ofercie — 160 cm wysokości, 40 cm średnicy i 50 kg wagi roboczej. Taka masa nie ucieka przy mocnym uderzeniu, a jednocześnie pozwala pracować nad seriami i kombinacjami.\n\nWypełnienie jest ubijane warstwowo, dzięki czemu worek nie osiada nierównomiernie i zachowuje twardość na całej długości. Górna część wzmocniona jest dodatkową warstwą materiału w miejscu mocowania pasów.\n\nWersja podstawowa dostarczana jest z czterema pasami nośnymi i krętlikiem. Worek montujemy do belki sufitowej, wysięgnika ściennego lub stojaka — akcesoria montażowe znajdziesz w kategorii Mocowania i stelaże.",
+    "categorySlug": "worki-bokserskie",
+    "price": 34900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/worki-bokserskie-1.svg",
+      "/products/worki-bokserskie-2.svg",
+      "/products/worki-bokserskie-3.svg"
+    ],
+    "stock": 24,
+    "sku": "RS-WBX-001",
+    "attributes": {
+      "wysokosc": "160 cm",
+      "srednica": "40 cm",
+      "waga": "50 kg",
+      "material": "skaj powlekany",
+      "mocowanie": "4 pasy + krętlik"
+    },
+    "tags": [
+      "polecany",
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-03-11T09:00:00.000Z"
+  },
+  {
+    "id": "prd_002",
+    "slug": "worek-bokserski-kolos-180x45-60kg-czerwony",
+    "name": "Worek bokserski Kolos 180 x 45 cm 60 kg czerwony",
+    "shortDescription": "Najcięższy worek z serii Kolos: 180 x 45 cm, 60 kg, w czerwonym wykończeniu.",
+    "description": "Kolos to worek dla klubów, w których sprzęt pracuje codziennie po kilka godzin. 180 cm długości daje pełen zakres pracy — od uderzeń na głowę po niskie kopnięcia — a 60 kg masy stabilizuje worek nawet przy mocnych seriach.\n\nŚrednica 45 cm zwiększa powierzchnię trafienia, co ułatwia pracę nad techniką łokci i kolan. Szwy prowadzone są podwójnie, a dno i czasza wzmocnione dodatkowym materiałem.\n\nWersja czerwona to standardowe wykończenie tego modelu. Worek dostarczamy z zestawem pasów nośnych.",
+    "categorySlug": "worki-bokserskie",
+    "price": 37000,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/worki-bokserskie-2.svg",
+      "/products/worki-bokserskie-3.svg",
+      "/products/worki-bokserskie-1.svg"
+    ],
+    "stock": 12,
+    "sku": "RS-WBX-002",
+    "attributes": {
+      "wysokosc": "180 cm",
+      "srednica": "45 cm",
+      "waga": "60 kg",
+      "kolor": "czerwony",
+      "material": "skaj powlekany",
+      "mocowanie": "4 pasy + krętlik"
+    },
+    "tags": [
+      "polecany",
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-05-02T09:00:00.000Z"
+  },
+  {
+    "id": "prd_003",
+    "slug": "worek-bokserski-super-140x40-40kg",
+    "name": "Worek bokserski Super 140 x 40 cm 40 kg",
+    "shortDescription": "Krótsza wersja worka Super — 140 x 40 cm, 40 kg. Dobry wybór do sal o niższym stropie.",
+    "description": "Ten sam worek co model 160 cm, tylko krótszy i lżejszy. 140 cm to wysokość, która mieści się w większości sal domowych i mniejszych klubów, gdzie strop nie pozwala podwiesić dłuższego worka.\n\n40 kg wagi roboczej wystarcza do treningu technicznego i pracy na dystansie bokserskim. Worek zachowuje kształt dzięki warstwowo ubijanemu wypełnieniu.\n\nStandardowo dostarczany z czterema pasami nośnymi i krętlikiem.",
+    "categorySlug": "worki-bokserskie",
+    "price": 33000,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/worki-bokserskie-3.svg",
+      "/products/worki-bokserskie-1.svg"
+    ],
+    "stock": 31,
+    "sku": "RS-WBX-003",
+    "attributes": {
+      "wysokosc": "140 cm",
+      "srednica": "40 cm",
+      "waga": "40 kg",
+      "material": "skaj powlekany",
+      "mocowanie": "4 pasy + krętlik"
+    },
+    "tags": [
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-03-11T09:00:00.000Z"
+  },
+  {
+    "id": "prd_004",
+    "slug": "worek-bokserski-junior-100x30-20kg",
+    "name": "Worek bokserski Junior 100 x 30 cm 20 kg",
+    "shortDescription": "Lekki worek 100 x 30 cm o wadze 20 kg, dopasowany do treningu dzieci i młodzieży.",
+    "description": "Worek o zmniejszonej masie i wysokości, tak aby młodszy zawodnik mógł pracować na właściwej wysokości uderzenia bez podnoszenia rąk ponad linię barków.\n\nWypełnienie jest miększe niż w wersjach klubowych, co ogranicza obciążenie nadgarstków na wczesnym etapie nauki techniki.",
+    "categorySlug": "worki-bokserskie",
+    "price": 24900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/worki-bokserskie-1.svg",
+      "/products/worki-bokserskie-2.svg"
+    ],
+    "stock": 18,
+    "sku": "RS-WBX-004",
+    "attributes": {
+      "wysokosc": "100 cm",
+      "srednica": "30 cm",
+      "waga": "20 kg",
+      "material": "skaj powlekany"
+    },
+    "tags": [
+      "dla-dzieci",
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-06-20T09:00:00.000Z"
+  },
+  {
+    "id": "prd_005",
+    "slug": "gruszka-bokserska-refleksowka",
+    "name": "Gruszka bokserska refleksówka na gumie",
+    "shortDescription": "Gruszka refleksowa mocowana na dwóch gumach — trening szybkości i pracy nóg.",
+    "description": "Refleksówka wraca po każdym uderzeniu, wymuszając ciągłą korektę dystansu i timingu. Napięcie gum reguluje się w zależności od oczekiwanego tempa pracy.\n\nZestaw zawiera gruszkę oraz komplet gum górnej i dolnej z zaczepami.",
+    "categorySlug": "worki-bokserskie",
+    "price": 18900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/worki-bokserskie-2.svg",
+      "/products/worki-bokserskie-3.svg"
+    ],
+    "stock": 22,
+    "sku": "RS-WBX-005",
+    "attributes": {
+      "typ": "refleksówka",
+      "wysokosc": "35 cm",
+      "mocowanie": "guma góra + dół",
+      "material": "skaj powlekany"
+    },
+    "tags": [
+      "nowosc"
+    ],
+    "createdAt": "2026-02-14T09:00:00.000Z"
+  },
+  {
+    "id": "prd_006",
+    "slug": "gruszka-bokserska-szybkosciowa-skorzana",
+    "name": "Gruszka bokserska szybkościowa skórzana",
+    "shortDescription": "Skórzana gruszka szybkościowa do pracy pod platformą — rytm i wytrzymałość barków.",
+    "description": "Gruszka szybkościowa pracuje na odbiciu od platformy i wymaga utrzymania stałego rytmu. Trening tego typu buduje wytrzymałość obręczy barkowej i koordynację obu rąk.\n\nWykonana ze skóry naturalnej z wewnętrzną dętką wymienną.",
+    "categorySlug": "worki-bokserskie",
+    "price": 21900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/worki-bokserskie-3.svg",
+      "/products/worki-bokserskie-1.svg"
+    ],
+    "stock": 14,
+    "sku": "RS-WBX-006",
+    "attributes": {
+      "typ": "szybkościowa",
+      "material": "skóra naturalna",
+      "detka": "wymienna"
+    },
+    "tags": [],
+    "createdAt": "2025-09-08T09:00:00.000Z"
+  },
+  {
+    "id": "prd_007",
+    "slug": "worek-wolnostojacy-z-podstawa",
+    "name": "Worek wolnostojący z podstawą zalewaną",
+    "shortDescription": "Worek wolnostojący z podstawą do zalania wodą lub piaskiem — bez wiercenia w stropie.",
+    "description": "Rozwiązanie dla sal, w których nie da się podwiesić worka do stropu. Podstawę wypełnia się wodą lub piaskiem, co daje stabilność bez trwałego montażu.\n\nWysokość kolumny jest regulowana w kilku pozycjach, dzięki czemu z tego samego sprzętu mogą korzystać zawodnicy o różnym wzroście.",
+    "categorySlug": "worki-bokserskie",
+    "price": 69900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/worki-bokserskie-1.svg",
+      "/products/worki-bokserskie-2.svg",
+      "/products/worki-bokserskie-3.svg"
+    ],
+    "stock": 7,
+    "sku": "RS-WBX-007",
+    "attributes": {
+      "wysokosc": "150–175 cm (regulowana)",
+      "podstawa": "zalewana wodą lub piaskiem",
+      "waga po zalaniu": "ok. 120 kg"
+    },
+    "tags": [
+      "polecany"
+    ],
+    "createdAt": "2025-11-19T09:00:00.000Z"
+  },
+  {
+    "id": "prd_008",
+    "slug": "worek-bokserski-uppercut-scienny",
+    "name": "Worek bokserski ścienny do uppercutów",
+    "shortDescription": "Poduszka ścienna do pracy nad ciosami z dołu i sierpowymi, montowana bezpośrednio do ściany.",
+    "description": "Płaska poduszka montowana poziomo do ściany, ustawiona pod kątem wymuszającym prawidłowy tor ciosu z dołu.\n\nWypełnienie warstwowe amortyzuje uderzenie, a stalowa płyta montażowa rozkłada obciążenie na cztery punkty kotwienia.",
+    "categorySlug": "worki-bokserskie",
+    "price": 27900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/worki-bokserskie-2.svg",
+      "/products/worki-bokserskie-3.svg"
+    ],
+    "stock": 9,
+    "sku": "RS-WBX-008",
+    "attributes": {
+      "wymiary": "60 x 40 cm",
+      "montaz": "4 punkty kotwienia",
+      "material": "skaj powlekany"
+    },
+    "tags": [],
+    "createdAt": "2025-08-01T09:00:00.000Z"
+  },
+  {
+    "id": "prd_009",
+    "slug": "rekawice-bokserskie-treningowe-skaj",
+    "name": "Rękawice bokserskie treningowe 12 oz",
+    "shortDescription": "Rękawice treningowe 12 oz ze skaju, zapinane na szeroki rzep — do pracy na worku i łapach.",
+    "description": "Podstawowe rękawice na trening ogólny. Warstwowa pianka rozkłada energię uderzenia, a profilowany grzbiet utrzymuje pięść w prawidłowym ustawieniu.\n\nSzeroki rzep stabilizuje nadgarstek i pozwala samodzielnie założyć rękawice bez pomocy partnera.",
+    "categorySlug": "rekawice",
+    "price": 15900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/rekawice-3.svg",
+      "/products/rekawice-1.svg",
+      "/products/rekawice-2.svg"
+    ],
+    "stock": 40,
+    "sku": "RS-RXX-001",
+    "attributes": {
+      "gramatura": "12 oz",
+      "material": "skaj powlekany",
+      "zapiecie": "rzep",
+      "przeznaczenie": "worek, łapy"
+    },
+    "tags": [
+      "polecany"
+    ],
+    "createdAt": "2025-04-22T09:00:00.000Z"
+  },
+  {
+    "id": "prd_010",
+    "slug": "rekawice-bokserskie-treningowe-16oz",
+    "name": "Rękawice bokserskie treningowe 16 oz",
+    "shortDescription": "Cięższa wersja 16 oz z grubszą warstwą pianki — na sparingi i pracę w parach.",
+    "description": "16 oz to standardowa gramatura sparingowa: większa objętość pianki oznacza mniejszy nacisk punktowy przy trafieniu partnera.\n\nKonstrukcja jest identyczna jak w wersji 12 oz, różnica dotyczy grubości wkładu i wagi rękawicy.",
+    "categorySlug": "rekawice",
+    "price": 17900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/rekawice-1.svg",
+      "/products/rekawice-2.svg"
+    ],
+    "stock": 28,
+    "sku": "RS-RXX-002",
+    "attributes": {
+      "gramatura": "16 oz",
+      "material": "skaj powlekany",
+      "zapiecie": "rzep",
+      "przeznaczenie": "sparing"
+    },
+    "tags": [],
+    "createdAt": "2025-04-22T09:00:00.000Z"
+  },
+  {
+    "id": "prd_011",
+    "slug": "rekawice-sparingowe-skora-naturalna",
+    "name": "Rękawice sparingowe skórzane 14 oz",
+    "shortDescription": "Rękawice sparingowe 14 oz ze skóry naturalnej, z podwójnym szwem na grzbiecie.",
+    "description": "Skóra naturalna pracuje inaczej niż skaj — dopasowuje się do dłoni i wytrzymuje więcej cykli treningowych, zachowując kształt.\n\nWkład wielowarstwowy o zróżnicowanej gęstości: twardsza warstwa wewnętrzna utrzymuje formę, miększa zewnętrzna przejmuje uderzenie.",
+    "categorySlug": "rekawice",
+    "price": 34900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/rekawice-2.svg",
+      "/products/rekawice-3.svg",
+      "/products/rekawice-1.svg"
+    ],
+    "stock": 11,
+    "sku": "RS-RXX-003",
+    "attributes": {
+      "gramatura": "14 oz",
+      "material": "skóra naturalna",
+      "zapiecie": "rzep",
+      "szew": "podwójny"
+    },
+    "tags": [
+      "polecany"
+    ],
+    "createdAt": "2025-10-03T09:00:00.000Z"
+  },
+  {
+    "id": "prd_012",
+    "slug": "rekawice-mma-sparingowe",
+    "name": "Rękawice MMA sparingowe 7 oz",
+    "shortDescription": "Otwarte rękawice MMA 7 oz z wyprofilowanym wkładem na kostkach i swobodą chwytu.",
+    "description": "Konstrukcja otwarta pozwala na chwyt i pracę w klinczu, a wkład na kostkach zabezpiecza dłoń przy uderzeniach.\n\nKciuk jest przyszyty do korpusu rękawicy, co ogranicza ryzyko zahaczenia podczas walki w parterze.",
+    "categorySlug": "rekawice",
+    "price": 16900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/rekawice-3.svg",
+      "/products/rekawice-1.svg"
+    ],
+    "stock": 19,
+    "sku": "RS-RXX-004",
+    "attributes": {
+      "gramatura": "7 oz",
+      "typ": "otwarte MMA",
+      "material": "skaj powlekany",
+      "kciuk": "przyszyty"
+    },
+    "tags": [],
+    "createdAt": "2025-12-01T09:00:00.000Z"
+  },
+  {
+    "id": "prd_013",
+    "slug": "rekawice-przyrzadowe-worek",
+    "name": "Rękawice przyrządowe na worek",
+    "shortDescription": "Krótkie rękawice przyrządowe do pracy na worku — szybkie zakładanie, mała objętość.",
+    "description": "Rękawica przyrządowa zakrywa kostki i śródręcze, nie ograniczając ruchu nadgarstka. Sprawdza się przy krótkich rundach na worku i pracy technicznej.\n\nNie zastępuje rękawic sparingowych — nie jest przeznaczona do pracy z partnerem.",
+    "categorySlug": "rekawice",
+    "price": 9900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/rekawice-1.svg",
+      "/products/rekawice-2.svg"
+    ],
+    "stock": 35,
+    "sku": "RS-RXX-005",
+    "attributes": {
+      "typ": "przyrządowe",
+      "material": "skaj powlekany",
+      "zapiecie": "rzep"
+    },
+    "tags": [],
+    "createdAt": "2025-07-15T09:00:00.000Z"
+  },
+  {
+    "id": "prd_014",
+    "slug": "rekawice-bokserskie-dzieciece-8oz",
+    "name": "Rękawice bokserskie dziecięce 8 oz",
+    "shortDescription": "Rękawice 8 oz o zmniejszonym obwodzie mankietu, dla młodszych zawodników.",
+    "description": "Rozmiar i gramatura dopasowane do dłoni dziecka — mankiet jest krótszy i węższy, dzięki czemu rękawica nie obraca się na nadgarstku.\n\nMiękki wkład ogranicza obciążenie stawów na etapie nauki prawidłowego ustawienia pięści.",
+    "categorySlug": "rekawice",
+    "price": 11900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/rekawice-2.svg",
+      "/products/rekawice-3.svg"
+    ],
+    "stock": 26,
+    "sku": "RS-RXX-006",
+    "attributes": {
+      "gramatura": "8 oz",
+      "material": "skaj powlekany",
+      "zapiecie": "rzep",
+      "wiek": "od 7 lat"
+    },
+    "tags": [
+      "dla-dzieci"
+    ],
+    "createdAt": "2025-06-20T09:00:00.000Z"
+  },
+  {
+    "id": "prd_015",
+    "slug": "kask-bokserski-treningowy",
+    "name": "Kask bokserski treningowy z ochroną policzków",
+    "shortDescription": "Kask sparingowy z osłoną policzków i potylicy, z regulacją na górze i z tyłu głowy.",
+    "description": "Kask osłania czoło, skronie, policzki i potylicę, pozostawiając pełne pole widzenia do przodu. Regulacja w dwóch punktach pozwala dopasować go do obwodu głowy.\n\nWnętrze wyłożone jest miękką pianką, która przejmuje energię trafienia i nie chłonie potu tak szybko jak wykończenia tekstylne.",
+    "categorySlug": "ochraniacze",
+    "price": 22900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/ochraniacze-3.svg",
+      "/products/ochraniacze-1.svg",
+      "/products/ochraniacze-2.svg"
+    ],
+    "stock": 16,
+    "sku": "RS-OXX-001",
+    "attributes": {
+      "ochrona": "czoło, policzki, potylica",
+      "regulacja": "góra + tył",
+      "material": "skaj powlekany",
+      "rozmiary": "S–XL"
+    },
+    "tags": [
+      "polecany"
+    ],
+    "createdAt": "2025-05-14T09:00:00.000Z"
+  },
+  {
+    "id": "prd_016",
+    "slug": "ochraniacze-golen-stopa",
+    "name": "Ochraniacze na goleń i stopę",
+    "shortDescription": "Nagolenniki jednoczęściowe osłaniające piszczel i nasadę stopy, mocowane na dwa rzepy.",
+    "description": "Jednoczęściowa konstrukcja nie rozjeżdża się podczas kopnięć — osłona piszczeli i stopy stanowi jeden element.\n\nDwa rzepy z tyłu łydki utrzymują ochraniacz na miejscu bez uciskania mięśnia.",
+    "categorySlug": "ochraniacze",
+    "price": 13900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/ochraniacze-1.svg",
+      "/products/ochraniacze-2.svg"
+    ],
+    "stock": 30,
+    "sku": "RS-OXX-002",
+    "attributes": {
+      "ochrona": "piszczel + nasada stopy",
+      "mocowanie": "2 rzepy",
+      "material": "skaj powlekany",
+      "rozmiary": "S–XL"
+    },
+    "tags": [],
+    "createdAt": "2025-04-30T09:00:00.000Z"
+  },
+  {
+    "id": "prd_017",
+    "slug": "ochraniacz-na-korpus-trenerski",
+    "name": "Ochraniacz na korpus trenerski",
+    "shortDescription": "Pas trenerski osłaniający tułów, do przyjmowania uderzeń na korpus podczas pracy z zawodnikiem.",
+    "description": "Ochraniacz zakłada się na tułów trenera, umożliwiając pracę nad ciosami na korpus bez ryzyka dla przyjmującego.\n\nWarstwowe wypełnienie i sztywna wkładka rozprowadzają energię uderzenia na całą powierzchnię pasa.",
+    "categorySlug": "ochraniacze",
+    "price": 39900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/ochraniacze-2.svg",
+      "/products/ochraniacze-3.svg"
+    ],
+    "stock": 8,
+    "sku": "RS-OXX-003",
+    "attributes": {
+      "ochrona": "tułów",
+      "mocowanie": "pasy krzyżowe + klamra",
+      "material": "skaj powlekany"
+    },
+    "tags": [],
+    "createdAt": "2025-09-22T09:00:00.000Z"
+  },
+  {
+    "id": "prd_018",
+    "slug": "ochraniacz-krocza-meski",
+    "name": "Ochraniacz krocza męski",
+    "shortDescription": "Suspensor z twardą wkładką i elastycznym pasem biodrowym.",
+    "description": "Standardowy element wyposażenia sparingowego. Twarda wkładka jest osadzona w miękkiej obudowie, która nie ociera przy pracy nóg.\n\nElastyczny pas biodrowy utrzymuje ochraniacz na miejscu również przy dynamicznych zmianach pozycji.",
+    "categorySlug": "ochraniacze",
+    "price": 8900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/ochraniacze-3.svg",
+      "/products/ochraniacze-1.svg"
+    ],
+    "stock": 24,
+    "sku": "RS-OXX-004",
+    "attributes": {
+      "typ": "suspensor",
+      "pas": "elastyczny",
+      "rozmiary": "S–XL"
+    },
+    "tags": [],
+    "createdAt": "2025-07-02T09:00:00.000Z"
+  },
+  {
+    "id": "prd_019",
+    "slug": "ochraniacze-na-lokcie-para",
+    "name": "Ochraniacze na łokcie (para)",
+    "shortDescription": "Para elastycznych ochraniaczy na łokcie z wkładką amortyzującą.",
+    "description": "Ochraniacze zakłada się na przedramię — wkładka osłania staw łokciowy przy pracy w klinczu i w parterze.\n\nElastyczna konstrukcja bez rzepów nie zmienia obwodu ramienia i nie ogranicza zgięcia.",
+    "categorySlug": "ochraniacze",
+    "price": 9900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/ochraniacze-1.svg",
+      "/products/ochraniacze-2.svg"
+    ],
+    "stock": 21,
+    "sku": "RS-OXX-005",
+    "attributes": {
+      "ochrona": "staw łokciowy",
+      "mocowanie": "wsuwane elastyczne",
+      "rozmiary": "S–XL"
+    },
+    "tags": [],
+    "createdAt": "2026-01-09T09:00:00.000Z"
+  },
+  {
+    "id": "prd_020",
+    "slug": "lapy-trenerskie-skorzane-para",
+    "name": "Łapy trenerskie skórzane (para)",
+    "shortDescription": "Para łap trenerskich ze skóry naturalnej, z profilowanym uchwytem i paskiem na nadgarstek.",
+    "description": "Łapy do pracy nad techniką i kombinacjami. Wyprofilowana powierzchnia trafienia i lekkie wygięcie ułatwiają przyjmowanie ciosów prostych i sierpowych.\n\nPasek na nadgarstek odciąża dłoń trenera podczas długich rund.",
+    "categorySlug": "tarcze-i-lapy",
+    "price": 19900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/tarcze-i-lapy-2.svg",
+      "/products/tarcze-i-lapy-3.svg",
+      "/products/tarcze-i-lapy-1.svg"
+    ],
+    "stock": 17,
+    "sku": "RS-TIL-001",
+    "attributes": {
+      "material": "skóra naturalna",
+      "uchwyt": "profilowany + pasek",
+      "w komplecie": "2 szt."
+    },
+    "tags": [
+      "polecany"
+    ],
+    "createdAt": "2025-05-28T09:00:00.000Z"
+  },
+  {
+    "id": "prd_021",
+    "slug": "tarcza-treningowa-duza",
+    "name": "Tarcza treningowa duża",
+    "shortDescription": "Duża tarcza do przyjmowania kopnięć i mocnych ciosów na korpus, z dwoma uchwytami.",
+    "description": "Tarcza o powiększonej powierzchni, przeznaczona do pracy nad kopnięciami i kolanami. Dwa uchwyty pozwalają trzymać ją pionowo lub poziomo.\n\nWielowarstwowe wypełnienie przenosi energię na całą płaszczyznę, ograniczając odrzut na ramiona trzymającego.",
+    "categorySlug": "tarcze-i-lapy",
+    "price": 25900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/tarcze-i-lapy-3.svg",
+      "/products/tarcze-i-lapy-1.svg"
+    ],
+    "stock": 12,
+    "sku": "RS-TIL-002",
+    "attributes": {
+      "wymiary": "65 x 40 x 15 cm",
+      "uchwyty": "2 szt.",
+      "material": "skaj powlekany"
+    },
+    "tags": [],
+    "createdAt": "2025-08-19T09:00:00.000Z"
+  },
+  {
+    "id": "prd_022",
+    "slug": "tarcza-mikrotarcza-para",
+    "name": "Mikrotarcze trenerskie (para)",
+    "shortDescription": "Para małych tarcz do pracy nad precyzją i szybkością rąk.",
+    "description": "Mniejsza powierzchnia trafienia wymusza celność — dobre narzędzie do pracy nad prostymi i kontrami.\n\nLekka konstrukcja pozwala trenerowi utrzymać wysokie tempo podania przez całą rundę.",
+    "categorySlug": "tarcze-i-lapy",
+    "price": 14900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/tarcze-i-lapy-1.svg",
+      "/products/tarcze-i-lapy-2.svg"
+    ],
+    "stock": 20,
+    "sku": "RS-TIL-003",
+    "attributes": {
+      "wymiary": "25 x 20 cm",
+      "w komplecie": "2 szt.",
+      "material": "skaj powlekany"
+    },
+    "tags": [],
+    "createdAt": "2025-11-05T09:00:00.000Z"
+  },
+  {
+    "id": "prd_023",
+    "slug": "pas-do-kopniec-thai",
+    "name": "Pady tajskie na przedramię (para)",
+    "shortDescription": "Para padów tajskich mocowanych na przedramieniu — do przyjmowania niskich i wysokich kopnięć.",
+    "description": "Pady zakłada się na przedramiona; sztywna wkładka i gruba warstwa pianki przejmują energię kopnięcia.\n\nDwa pasy z rzepami stabilizują pad na ręce, a uchwyt wewnętrzny pozwala kontrolować ustawienie w trakcie rundy.",
+    "categorySlug": "tarcze-i-lapy",
+    "price": 29900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/tarcze-i-lapy-2.svg",
+      "/products/tarcze-i-lapy-3.svg"
+    ],
+    "stock": 10,
+    "sku": "RS-TIL-004",
+    "attributes": {
+      "wymiary": "40 x 20 x 12 cm",
+      "mocowanie": "2 rzepy + uchwyt",
+      "w komplecie": "2 szt."
+    },
+    "tags": [],
+    "createdAt": "2025-10-17T09:00:00.000Z"
+  },
+  {
+    "id": "prd_024",
+    "slug": "mata-promat-ring-sport-4cm",
+    "name": "Mata ProMat do sportów walki RING-SPORT 4 cm",
+    "shortDescription": "Mata ProMat o grubości 4 cm do sal MMA, judo i zapasów — układana w moduły.",
+    "description": "ProMat to mata przeznaczona do wykończenia powierzchni treningowej w salach sportów walki. Grubość 4 cm to kompromis między amortyzacją upadku a stabilnością podłoża przy pracy w stójce.\n\nMaty układa się modułowo, jedna przy drugiej, na całej powierzchni sali. Wierzchnia warstwa ma fakturę ograniczającą poślizg przy pracy w parterze.\n\nRozmiar i liczbę modułów dobieramy do wymiarów sali — przy większych realizacjach warto skorzystać z zapytania o wycenę.",
+    "categorySlug": "maty-i-materace",
+    "price": 22000,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/maty-i-materace-3.svg",
+      "/products/maty-i-materace-1.svg",
+      "/products/maty-i-materace-2.svg"
+    ],
+    "stock": 60,
+    "sku": "RS-MIM-001",
+    "attributes": {
+      "grubosc": "4 cm",
+      "przeznaczenie": "MMA, judo, zapasy",
+      "uklad": "modułowy",
+      "powierzchnia": "antypoślizgowa"
+    },
+    "tags": [
+      "polecany",
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-02-06T09:00:00.000Z"
+  },
+  {
+    "id": "prd_025",
+    "slug": "materac-gimnastyczny-200x120x5-pvc-t120-szary",
+    "name": "Materac gimnastyczny 200 x 120 x 5 cm PVC T120 szary",
+    "shortDescription": "Materac gimnastyczny 200 x 120 x 5 cm w pokrowcu PVC T120, w kolorze szarym.",
+    "description": "Materac o wymiarach 200 x 120 cm i grubości 5 cm, w pokrowcu z tkaniny PVC T120. Materiał jest odporny na ścieranie i łatwy do utrzymania w czystości, co ma znaczenie przy sprzęcie używanym przez wiele osób.\n\nPianka o dobranej gęstości amortyzuje upadek, nie zapadając się przy powtarzalnym obciążeniu. Materac sprawdza się przy ćwiczeniach gimnastycznych, rozgrzewce i pracy nad techniką padów.\n\nWersja standardowa dostępna jest w kolorze szarym.",
+    "categorySlug": "maty-i-materace",
+    "price": 49400,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/maty-i-materace-1.svg",
+      "/products/maty-i-materace-2.svg"
+    ],
+    "stock": 15,
+    "sku": "RS-MIM-002",
+    "attributes": {
+      "wymiary": "200 x 120 x 5 cm",
+      "pokrowiec": "PVC T120",
+      "kolor": "szary",
+      "wypelnienie": "pianka"
+    },
+    "tags": [
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-02-06T09:00:00.000Z"
+  },
+  {
+    "id": "prd_026",
+    "slug": "mata-puzzle-eva-2cm",
+    "name": "Mata puzzle EVA 2 cm (komplet 4 szt.)",
+    "shortDescription": "Komplet czterech mat puzzle EVA o grubości 2 cm, łączonych na zamek.",
+    "description": "Maty puzzle łączy się krawędziami bez klejenia — układ można rozbudować w dowolnym kierunku i rozłożyć po treningu.\n\nGrubość 2 cm przeznaczona jest do rozgrzewki, ćwiczeń ogólnorozwojowych i treningu domowego, a nie do rzutów.",
+    "categorySlug": "maty-i-materace",
+    "price": 17900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/maty-i-materace-2.svg",
+      "/products/maty-i-materace-3.svg"
+    ],
+    "stock": 45,
+    "sku": "RS-MIM-003",
+    "attributes": {
+      "grubosc": "2 cm",
+      "wymiar": "100 x 100 cm / szt.",
+      "w komplecie": "4 szt.",
+      "material": "EVA"
+    },
+    "tags": [],
+    "createdAt": "2025-06-11T09:00:00.000Z"
+  },
+  {
+    "id": "prd_027",
+    "slug": "mata-tatami-judo-5cm",
+    "name": "Mata tatami do judo 5 cm",
+    "shortDescription": "Mata tatami o grubości 5 cm z fakturą ryżową, do sal judo i zapasów.",
+    "description": "Grubsza mata przeznaczona do dyscyplin, w których rzuty są elementem codziennego treningu. 5 cm amortyzacji wyraźnie zmienia charakter upadku w porównaniu z matą 4 cm.\n\nFaktura ryżowa na powierzchni ogranicza poślizg stopy przy wejściu w rzut.",
+    "categorySlug": "maty-i-materace",
+    "price": 34900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/maty-i-materace-3.svg",
+      "/products/maty-i-materace-1.svg"
+    ],
+    "stock": 32,
+    "sku": "RS-MIM-004",
+    "attributes": {
+      "grubosc": "5 cm",
+      "wymiar": "100 x 200 cm",
+      "faktura": "ryżowa",
+      "przeznaczenie": "judo, zapasy"
+    },
+    "tags": [
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-09-01T09:00:00.000Z"
+  },
+  {
+    "id": "prd_028",
+    "slug": "materac-do-zeskoku-200x120x20",
+    "name": "Materac do zeskoku 200 x 120 x 20 cm",
+    "shortDescription": "Gruby materac zeskokowy 20 cm, do ćwiczeń akrobatycznych i nauki padów.",
+    "description": "20 cm pianki daje amortyzację potrzebną przy zeskokach i nauce padów z wysokości. Pokrowiec jest zdejmowany, z zamkiem po obwodzie.\n\nUchwyty na krótszych bokach ułatwiają przenoszenie materaca przez jedną osobę.",
+    "categorySlug": "maty-i-materace",
+    "price": 89900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/maty-i-materace-1.svg",
+      "/products/maty-i-materace-2.svg"
+    ],
+    "stock": 6,
+    "sku": "RS-MIM-005",
+    "attributes": {
+      "wymiary": "200 x 120 x 20 cm",
+      "pokrowiec": "PVC, zdejmowany",
+      "uchwyty": "2 szt."
+    },
+    "tags": [],
+    "createdAt": "2025-12-12T09:00:00.000Z"
+  },
+  {
+    "id": "prd_029",
+    "slug": "mata-scienna-ochronna",
+    "name": "Mata ścienna ochronna 100 x 200 cm",
+    "shortDescription": "Panel ścienny o grubości 3 cm, osłaniający ściany sali na wysokości pracy zawodników.",
+    "description": "Panele montuje się na ścianach wokół powierzchni treningowej, tam gdzie zawodnik może wpaść w ścianę podczas pracy w klinczu lub rzutu.\n\nWykończenie z tkaniny PVC pozwala czyścić powierzchnię tymi samymi środkami co maty podłogowe.",
+    "categorySlug": "maty-i-materace",
+    "price": 27900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/maty-i-materace-2.svg",
+      "/products/maty-i-materace-3.svg"
+    ],
+    "stock": 20,
+    "sku": "RS-MIM-006",
+    "attributes": {
+      "wymiary": "100 x 200 cm",
+      "grubosc": "3 cm",
+      "montaz": "listwa górna",
+      "material": "PVC"
+    },
+    "tags": [
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-10-28T09:00:00.000Z"
+  },
+  {
+    "id": "prd_030",
+    "slug": "ring-bokserski-treningowy-na-podlodze",
+    "name": "Ring bokserski treningowy montowany na podłodze",
+    "shortDescription": "Ring treningowy bez podestu, montowany bezpośrednio na podłodze sali. Wymiary ustalane indywidualnie.",
+    "description": "Wersja bez podestu — narożniki i liny montowane są bezpośrednio na poziomie podłogi sali. To najczęstszy wybór klubów, które potrzebują pola do sparingów, a nie ringu pokazowego.\n\nWymiar pola walki, liczba lin, rodzaj wykończenia narożników i kolorystyka są ustalane pod konkretną salę.\n\nRing wyceniamy indywidualnie po ustaleniu specyfikacji — skorzystaj z formularza zapytania lub konfiguratora ringu.",
+    "categorySlug": "ringi-bokserskie",
+    "price": null,
+    "pricingMode": "quote",
+    "currency": "PLN",
+    "images": [
+      "/products/ringi-bokserskie-3.svg",
+      "/products/ringi-bokserskie-1.svg"
+    ],
+    "stock": 0,
+    "sku": "RS-RBX-001",
+    "attributes": {
+      "typ": "treningowy, bez podestu",
+      "pole walki": "ustalane indywidualnie",
+      "liny": "3 lub 4",
+      "wykonanie": "na wymiar"
+    },
+    "tags": [
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-01-20T09:00:00.000Z"
+  },
+  {
+    "id": "prd_031",
+    "slug": "ring-bokserski-na-podescie",
+    "name": "Ring bokserski na podeście",
+    "shortDescription": "Ring z podestem o regulowanej wysokości, na zawody i pokazy. Wycena indywidualna.",
+    "description": "Ring na konstrukcji podestowej, z pełnym oblachowaniem burt i schodami wejściowymi. Wysokość podestu, wymiar pola walki i wykończenie dobieramy do przeznaczenia — inne wymagania ma klub, inne organizator gali.\n\nKonstrukcja nośna jest stalowa, powierzchnia pokryta warstwą amortyzującą i płótnem naciąganym na całej powierzchni.\n\nSpecyfikację można wstępnie złożyć w konfiguratorze ringu, a wycenę przygotujemy na jej podstawie.",
+    "categorySlug": "ringi-bokserskie",
+    "price": null,
+    "pricingMode": "quote",
+    "currency": "PLN",
+    "images": [
+      "/products/ringi-bokserskie-1.svg",
+      "/products/ringi-bokserskie-2.svg",
+      "/products/ringi-bokserskie-3.svg"
+    ],
+    "stock": 0,
+    "sku": "RS-RBX-002",
+    "attributes": {
+      "typ": "podestowy",
+      "wysokosc podestu": "ustalana indywidualnie",
+      "konstrukcja": "stalowa",
+      "wykonanie": "na wymiar"
+    },
+    "tags": [
+      "polecany",
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-01-20T09:00:00.000Z"
+  },
+  {
+    "id": "prd_032",
+    "slug": "ring-bokserski-mobilny",
+    "name": "Ring bokserski mobilny",
+    "shortDescription": "Ring w wersji rozkładanej, do transportu między obiektami. Wycena indywidualna.",
+    "description": "Wersja przystosowana do wielokrotnego montażu i demontażu: elementy są znakowane, a połączenia zaprojektowane pod szybki rozkład bez narzędzi specjalistycznych.\n\nRozwiązanie dla organizatorów wydarzeń i klubów, które dzielą salę z innymi sekcjami.\n\nZakres kompletu i sposób pakowania ustalamy przy wycenie.",
+    "categorySlug": "ringi-bokserskie",
+    "price": null,
+    "pricingMode": "quote",
+    "currency": "PLN",
+    "images": [
+      "/products/ringi-bokserskie-2.svg",
+      "/products/ringi-bokserskie-3.svg"
+    ],
+    "stock": 0,
+    "sku": "RS-RBX-003",
+    "attributes": {
+      "typ": "mobilny, rozkładany",
+      "transport": "elementy znakowane",
+      "wykonanie": "na wymiar"
+    },
+    "tags": [
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-07-08T09:00:00.000Z"
+  },
+  {
+    "id": "prd_033",
+    "slug": "ring-bokserski-dzieciecy",
+    "name": "Ring bokserski o zmniejszonym polu walki",
+    "shortDescription": "Mniejsze pole walki do sekcji młodzieżowych i sal o ograniczonej powierzchni.",
+    "description": "Ring o zmniejszonym polu walki, dopasowany do sal, w których standardowy wymiar nie mieści się w dostępnej przestrzeni.\n\nWysokość lin i wykończenie narożników dobieramy do grupy wiekowej korzystającej z ringu.\n\nWymiary i specyfikację ustalamy indywidualnie przed wyceną.",
+    "categorySlug": "ringi-bokserskie",
+    "price": null,
+    "pricingMode": "quote",
+    "currency": "PLN",
+    "images": [
+      "/products/ringi-bokserskie-3.svg",
+      "/products/ringi-bokserskie-1.svg"
+    ],
+    "stock": 0,
+    "sku": "RS-RBX-004",
+    "attributes": {
+      "typ": "zmniejszone pole walki",
+      "pole walki": "ustalane indywidualnie",
+      "wykonanie": "na wymiar"
+    },
+    "tags": [
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-11-26T09:00:00.000Z"
+  },
+  {
+    "id": "prd_034",
+    "slug": "klatka-mma-oktagon",
+    "name": "Klatka MMA — oktagon",
+    "shortDescription": "Ośmiokątna klatka MMA na wymiar: konstrukcja stalowa, siatka i panele podłogowe. Wycena indywidualna.",
+    "description": "Klasyczny oktagon budowany pod wymiar sali. Konstrukcja stalowa, siatka powlekana, panele podłogowe z warstwą amortyzującą i płótnem.\n\nŚrednicę, wysokość siatki, liczbę bramek wejściowych i sposób osłony słupów ustalamy przed wyceną.\n\nSpecyfikację możesz wstępnie złożyć w konfiguratorze — na jej podstawie przygotujemy wycenę.",
+    "categorySlug": "klatki-mma",
+    "price": null,
+    "pricingMode": "quote",
+    "currency": "PLN",
+    "images": [
+      "/products/klatki-mma-1.svg",
+      "/products/klatki-mma-2.svg",
+      "/products/klatki-mma-3.svg"
+    ],
+    "stock": 0,
+    "sku": "RS-KMX-001",
+    "attributes": {
+      "ksztalt": "ośmiokąt",
+      "srednica": "ustalana indywidualnie",
+      "konstrukcja": "stal + siatka powlekana",
+      "wykonanie": "na wymiar"
+    },
+    "tags": [
+      "polecany",
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-01-20T09:00:00.000Z"
+  },
+  {
+    "id": "prd_035",
+    "slug": "klatka-mma-treningowa-okragla",
+    "name": "Klatka MMA treningowa okrągła",
+    "shortDescription": "Okrągła klatka treningowa bez podestu, do codziennej pracy klubowej. Wycena indywidualna.",
+    "description": "Wersja treningowa montowana na poziomie podłogi — tańsza w wykonaniu od oktagonu zawodniczego i wygodniejsza przy dużej rotacji zawodników.\n\nŚrednicę i wysokość siatki dobieramy do wymiarów sali i liczby ćwiczących.\n\nWycena przygotowywana jest indywidualnie po ustaleniu specyfikacji.",
+    "categorySlug": "klatki-mma",
+    "price": null,
+    "pricingMode": "quote",
+    "currency": "PLN",
+    "images": [
+      "/products/klatki-mma-2.svg",
+      "/products/klatki-mma-3.svg"
+    ],
+    "stock": 0,
+    "sku": "RS-KMX-002",
+    "attributes": {
+      "ksztalt": "koło",
+      "montaz": "na poziomie podłogi",
+      "konstrukcja": "stal + siatka powlekana",
+      "wykonanie": "na wymiar"
+    },
+    "tags": [
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-04-03T09:00:00.000Z"
+  },
+  {
+    "id": "prd_036",
+    "slug": "sciana-treningowa-mma-panel",
+    "name": "Ścianka treningowa MMA z siatką",
+    "shortDescription": "Pojedynczy panel z siatką do pracy pod ścianą, bez budowy pełnej klatki. Wycena indywidualna.",
+    "description": "Fragment klatki montowany przy ścianie sali — pozwala trenować pracę w klinczu przy siatce bez inwestycji w pełny oktagon.\n\nSzerokość i wysokość panelu dopasowujemy do dostępnego miejsca i sposobu kotwienia w ścianie.\n\nWycena po ustaleniu wymiarów i rodzaju ściany nośnej.",
+    "categorySlug": "klatki-mma",
+    "price": null,
+    "pricingMode": "quote",
+    "currency": "PLN",
+    "images": [
+      "/products/klatki-mma-3.svg",
+      "/products/klatki-mma-1.svg"
+    ],
+    "stock": 0,
+    "sku": "RS-KMX-003",
+    "attributes": {
+      "typ": "panel ścienny",
+      "wymiary": "ustalane indywidualnie",
+      "konstrukcja": "stal + siatka powlekana",
+      "wykonanie": "na wymiar"
+    },
+    "tags": [
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-08-25T09:00:00.000Z"
+  },
+  {
+    "id": "prd_037",
+    "slug": "bandaze-bokserskie-450cm",
+    "name": "Bandaże bokserskie elastyczne 450 cm (para)",
+    "shortDescription": "Para bandaży elastycznych 450 cm z rzepem i pętlą na kciuk.",
+    "description": "Bandaż stabilizuje nadgarstek i śródręcze przed założeniem rękawicy. Długość 450 cm wystarcza na standardowe owinięcie dłoni dorosłego zawodnika.\n\nTkanina elastyczna dopasowuje się do dłoni, a rzep utrzymuje owinięcie przez całą jednostkę treningową.",
+    "categorySlug": "akcesoria-treningowe",
+    "price": 3900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/akcesoria-treningowe-1.svg",
+      "/products/akcesoria-treningowe-2.svg",
+      "/products/akcesoria-treningowe-3.svg"
+    ],
+    "stock": 80,
+    "sku": "RS-ATX-001",
+    "attributes": {
+      "dlugosc": "450 cm",
+      "material": "tkanina elastyczna",
+      "w komplecie": "2 szt."
+    },
+    "tags": [
+      "polecany"
+    ],
+    "createdAt": "2025-03-25T09:00:00.000Z"
+  },
+  {
+    "id": "prd_038",
+    "slug": "bandaze-bokserskie-300cm",
+    "name": "Bandaże bokserskie elastyczne 300 cm (para)",
+    "shortDescription": "Krótsza wersja 300 cm — do mniejszych dłoni i szybkiego owinięcia.",
+    "description": "Ten sam bandaż w krótszej wersji. 300 cm sprawdza się przy mniejszych dłoniach oraz gdy zależy Ci na cieńszym owinięciu pod rękawicę przyrządową.\n\nZapinany na rzep, z pętlą na kciuk.",
+    "categorySlug": "akcesoria-treningowe",
+    "price": 2900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/akcesoria-treningowe-2.svg",
+      "/products/akcesoria-treningowe-3.svg"
+    ],
+    "stock": 70,
+    "sku": "RS-ATX-002",
+    "attributes": {
+      "dlugosc": "300 cm",
+      "material": "tkanina elastyczna",
+      "w komplecie": "2 szt."
+    },
+    "tags": [],
+    "createdAt": "2025-03-25T09:00:00.000Z"
+  },
+  {
+    "id": "prd_039",
+    "slug": "skakanka-treningowa-lozyskowa",
+    "name": "Skakanka treningowa łożyskowana",
+    "shortDescription": "Skakanka na łożyskach, z regulacją długości linki — do rozgrzewki i pracy nad nogami.",
+    "description": "Łożyska w rączkach utrzymują równy obrót linki przy wysokim tempie, co pozwala pracować nad rytmem bez zacinania.\n\nDługość linki reguluje się w rączkach, bez cięcia — jedna skakanka obsłuży zawodników o różnym wzroście.",
+    "categorySlug": "akcesoria-treningowe",
+    "price": 4900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/akcesoria-treningowe-3.svg",
+      "/products/akcesoria-treningowe-1.svg"
+    ],
+    "stock": 55,
+    "sku": "RS-ATX-003",
+    "attributes": {
+      "dlugosc": "300 cm (regulowana)",
+      "rączki": "łożyskowane",
+      "linka": "stalowa w powłoce"
+    },
+    "tags": [],
+    "createdAt": "2025-05-07T09:00:00.000Z"
+  },
+  {
+    "id": "prd_040",
+    "slug": "drabinka-koordynacyjna-6m",
+    "name": "Drabinka koordynacyjna 6 m",
+    "shortDescription": "Drabinka 6 m z regulowanym rozstawem szczebli, w worku transportowym.",
+    "description": "Narzędzie do pracy nad pracą nóg i koordynacją. Rozstaw szczebli można przesuwać, dopasowując trudność ćwiczenia.\n\nZestaw zawiera worek transportowy, dzięki czemu drabinka nie plącze się między treningami.",
+    "categorySlug": "akcesoria-treningowe",
+    "price": 6900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/akcesoria-treningowe-1.svg",
+      "/products/akcesoria-treningowe-2.svg"
+    ],
+    "stock": 33,
+    "sku": "RS-ATX-004",
+    "attributes": {
+      "dlugosc": "6 m",
+      "szczeble": "12 szt., przesuwane",
+      "w zestawie": "worek transportowy"
+    },
+    "tags": [],
+    "createdAt": "2025-06-30T09:00:00.000Z"
+  },
+  {
+    "id": "prd_041",
+    "slug": "pilka-lekarska-5kg",
+    "name": "Piłka lekarska 5 kg",
+    "shortDescription": "Piłka lekarska 5 kg w gumowej powłoce, do pracy nad siłą tułowia.",
+    "description": "Gumowa powłoka pozwala na rzuty o ścianę i pracę w parach bez ryzyka rozwarstwienia poszycia.\n\nWaga 5 kg to typowy wybór do ćwiczeń rotacyjnych i wzmacniania mięśni tułowia u dorosłych zawodników.",
+    "categorySlug": "akcesoria-treningowe",
+    "price": 12900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/akcesoria-treningowe-2.svg",
+      "/products/akcesoria-treningowe-3.svg"
+    ],
+    "stock": 26,
+    "sku": "RS-ATX-005",
+    "attributes": {
+      "waga": "5 kg",
+      "srednica": "23 cm",
+      "powloka": "guma"
+    },
+    "tags": [],
+    "createdAt": "2025-09-15T09:00:00.000Z"
+  },
+  {
+    "id": "prd_042",
+    "slug": "worek-treningowy-bulgarski-15kg",
+    "name": "Worek bułgarski treningowy 15 kg",
+    "shortDescription": "Worek bułgarski 15 kg z uchwytami, do ćwiczeń siłowych i pracy nad chwytem.",
+    "description": "Worek z dwoma uchwytami bocznymi, wykorzystywany do zamachów, przysiadów i ćwiczeń rotacyjnych.\n\nKonstrukcja z wypełnieniem sypkim pracuje inaczej niż sztywne obciążenie — angażuje mięśnie stabilizujące i przedramiona.",
+    "categorySlug": "akcesoria-treningowe",
+    "price": 27900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/akcesoria-treningowe-3.svg",
+      "/products/akcesoria-treningowe-1.svg"
+    ],
+    "stock": 13,
+    "sku": "RS-ATX-006",
+    "attributes": {
+      "waga": "15 kg",
+      "uchwyty": "2 szt.",
+      "material": "skaj powlekany"
+    },
+    "tags": [
+      "nowosc"
+    ],
+    "createdAt": "2026-03-04T09:00:00.000Z"
+  },
+  {
+    "id": "prd_043",
+    "slug": "belka-sufitowa-do-workow",
+    "name": "Belka sufitowa do worków bokserskich",
+    "shortDescription": "Stalowa belka sufitowa z uchwytem obrotowym, do podwieszenia jednego worka.",
+    "description": "Belka mocowana do stropu w czterech punktach, z uchwytem obrotowym na końcu. Rozkłada obciążenie worka na większą powierzchnię stropu niż pojedynczy hak.\n\nMalowana proszkowo. Zestaw montażowy dobiera się do rodzaju stropu — przy stropach nietypowych warto to skonsultować przed zakupem.",
+    "categorySlug": "mocowania-i-stelaze",
+    "price": 34900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/mocowania-i-stelaze-1.svg",
+      "/products/mocowania-i-stelaze-2.svg",
+      "/products/mocowania-i-stelaze-3.svg"
+    ],
+    "stock": 14,
+    "sku": "RS-MIS-001",
+    "attributes": {
+      "dlugosc": "60 cm",
+      "punkty montazu": "4",
+      "obciazenie robocze": "do 80 kg",
+      "wykonczenie": "malowanie proszkowe"
+    },
+    "tags": [
+      "polecany",
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-04-11T09:00:00.000Z"
+  },
+  {
+    "id": "prd_044",
+    "slug": "wysiegnik-scienny-do-workow",
+    "name": "Wysięgnik ścienny do worków",
+    "shortDescription": "Wysięgnik ścienny odsuwający worek od ściany, z zastrzałem i uchwytem obrotowym.",
+    "description": "Konstrukcja trójkątna z zastrzałem przenosi obciążenie na ścianę nośną. Wysięg odsuwa worek na tyle, by można było pracować dookoła.\n\nUchwyt obrotowy na końcu ramienia ogranicza skręcanie pasów nośnych worka.",
+    "categorySlug": "mocowania-i-stelaze",
+    "price": 39900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/mocowania-i-stelaze-2.svg",
+      "/products/mocowania-i-stelaze-3.svg"
+    ],
+    "stock": 11,
+    "sku": "RS-MIS-002",
+    "attributes": {
+      "wysieg": "70 cm",
+      "obciazenie robocze": "do 80 kg",
+      "montaz": "ściana nośna",
+      "wykonczenie": "malowanie proszkowe"
+    },
+    "tags": [
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-04-11T09:00:00.000Z"
+  },
+  {
+    "id": "prd_045",
+    "slug": "stojak-wolnostojacy-na-worek",
+    "name": "Stojak wolnostojący na worek",
+    "shortDescription": "Stojak wolnostojący z obciążanymi stopami — bez ingerencji w ściany i strop.",
+    "description": "Stojak przenosi obciążenie na własną podstawę, więc nie wymaga wiercenia w ścianie ani stropie. Podstawę dociąża się talerzami lub workami z piaskiem.\n\nKonstrukcja skręcana, malowana proszkowo. Rozwiązanie dla wynajmowanych sal i pomieszczeń, w których montaż stały nie wchodzi w grę.",
+    "categorySlug": "mocowania-i-stelaze",
+    "price": 89900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/mocowania-i-stelaze-3.svg",
+      "/products/mocowania-i-stelaze-1.svg"
+    ],
+    "stock": 5,
+    "sku": "RS-MIS-003",
+    "attributes": {
+      "wysokosc": "230 cm",
+      "podstawa": "dociążana",
+      "obciazenie robocze": "do 70 kg",
+      "montaz": "skręcany"
+    },
+    "tags": [
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-10-09T09:00:00.000Z"
+  },
+  {
+    "id": "prd_046",
+    "slug": "stelaz-na-trzy-worki",
+    "name": "Stelaż na trzy worki",
+    "shortDescription": "Stelaż wolnostojący pod trzy worki, do sal bez możliwości montażu w stropie.",
+    "description": "Rama pod trzy stanowiska workowe, z niezależnymi uchwytami obrotowymi. Rozwiązanie dla klubów urządzających salę w hali o stropie, którego nie można obciążać.\n\nKonstrukcja skręcana z profili stalowych, malowana proszkowo. Stopy przewidziane do kotwienia w podłodze lub dociążenia.",
+    "categorySlug": "mocowania-i-stelaze",
+    "price": 189900,
+    "pricingMode": "retail",
+    "currency": "PLN",
+    "images": [
+      "/products/mocowania-i-stelaze-1.svg",
+      "/products/mocowania-i-stelaze-2.svg"
+    ],
+    "stock": 3,
+    "sku": "RS-MIS-004",
+    "attributes": {
+      "stanowiska": "3",
+      "wysokosc": "230 cm",
+      "szerokosc": "300 cm",
+      "montaz": "skręcany, kotwiony lub dociążany"
+    },
+    "tags": [
+      "produkcja-wlasna"
+    ],
+    "createdAt": "2025-12-18T09:00:00.000Z"
+  }
+]

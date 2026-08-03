@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Tarcze i łapy">
+  <defs>
+    <linearGradient id="plate-tarcze-i-lapy-1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1b1f"/>
+      <stop offset="1" stop-color="#121215"/>
+    </linearGradient>
+    <radialGradient id="accent-tarcze-i-lapy-1" cx="88%" cy="-8%" r="62%">
+      <stop offset="0" stop-color="#d93a30" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#d93a30" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-tarcze-i-lapy-1" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#e6e6e8" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#plate-tarcze-i-lapy-1)"/>
+  <rect width="800" height="600" fill="url(#grid-tarcze-i-lapy-1)"/>
+  <rect width="800" height="600" fill="url(#accent-tarcze-i-lapy-1)"/>
+
+  <g transform="translate(400 248) scale(1.55) translate(-100 -100)"
+     fill="none" stroke="#e6e6e8" stroke-opacity="0.55" stroke-width="3.2"
+     stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="100" cy="86" r="46" />
+    <circle cx="100" cy="86" r="22" />
+    <path d="M100 132v48" />
+    <path d="M84 180h32" />
+  </g>
+
+  <rect x="0" y="596" width="800" height="4" fill="#d93a30"/>
+
+  <g font-family="'Oswald','Arial Narrow',Arial,sans-serif" text-anchor="middle">
+    <text x="400" y="500" fill="#e6e6e8" font-size="36" font-weight="600"
+          letter-spacing="1.5">TARCZE I ŁAPY</text>
+    <text x="400" y="536" fill="#8a8a92" font-size="16" letter-spacing="4"
+          font-family="'IBM Plex Mono',ui-monospace,monospace">RING-SPORT</text>
+  </g>
+</svg>
