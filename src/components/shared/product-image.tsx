@@ -7,22 +7,28 @@ import { ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Product photo with a graceful fallback. Renders an optimized next/image and,
- * if the remote source fails to load, swaps to the same graphite/red
- * placeholder used elsewhere so the layout never shows a broken image.
+ * Product photo with a graceful fallback. Sources are local SVG plates under
+ * `/public/products`, which `next/image` serves unoptimized automatically; if
+ * one ever fails to load we swap to the same graphite/red placeholder used
+ * elsewhere so the layout never shows a broken image.
  */
 export function ProductImage({
   src,
   alt,
   className,
   sizes,
-  priority,
+  eager,
 }: {
   src: string;
   alt: string;
   className?: string;
   sizes?: string;
-  priority?: boolean;
+  /**
+   * Load immediately instead of lazily — for above-the-fold images.
+   * Next 16 deprecated `priority`; `loading="eager"` is the replacement for
+   * everything that is not a single, unambiguous LCP element.
+   */
+  eager?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -42,7 +48,7 @@ export function ProductImage({
           src={src}
           alt={alt}
           fill
-          priority={priority}
+          loading={eager ? "eager" : "lazy"}
           sizes={sizes ?? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
           className="object-cover"
           onError={() => setFailed(true)}

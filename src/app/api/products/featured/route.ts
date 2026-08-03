@@ -1,18 +1,14 @@
-import { jsonList, jsonServerError } from "@/lib/products/http";
-import { getFeaturedProducts } from "@/lib/products/service";
+import { route } from "@/lib/api/handler";
+import { ok } from "@/lib/api/response";
+import { productsRepo } from "@/lib/db/repositories/products";
 
-// GET /api/products/featured — products flagged for the homepage.
-// This static segment takes precedence over `[slug]`, so "featured"
-// is never treated as a product slug.
-export async function GET(): Promise<Response> {
-  try {
-    const data = getFeaturedProducts();
-    return jsonList({
-      data,
-      meta: { total: data.length, page: 1, limit: data.length, totalPages: 1 },
-    });
-  } catch (error) {
-    console.error("GET /api/products/featured failed:", error);
-    return jsonServerError();
-  }
-}
+/** Matches the number of cards the homepage grid renders. */
+const FEATURED_LIMIT = 6;
+
+// GET /api/products/featured — products tagged `polecany`.
+// This static segment takes precedence over `[slug]`, so "featured" is never
+// treated as a product slug.
+export const GET = route(async () => {
+  const products = await productsRepo.findFeatured(FEATURED_LIMIT);
+  return ok(products);
+});

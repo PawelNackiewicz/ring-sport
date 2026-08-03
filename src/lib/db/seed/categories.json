@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "worki-bokserskie",
+    "name": "Worki bokserskie",
+    "description": "Worki treningowe, gruszki i worki wolnostojące — od wersji dla dzieci po ciężkie worki 60 kg do klubów."
+  },
+  {
+    "slug": "rekawice",
+    "name": "Rękawice",
+    "description": "Rękawice bokserskie, sparingowe, MMA i przyrządowe w pełnym zakresie gramatur i rozmiarów."
+  },
+  {
+    "slug": "ochraniacze",
+    "name": "Ochraniacze",
+    "description": "Ochrona głowy, tułowia, goleni i dłoni na trening i sparing — dla zawodników i klubów."
+  },
+  {
+    "slug": "tarcze-i-lapy",
+    "name": "Tarcze i łapy",
+    "description": "Łapy trenerskie, tarcze i pady do pracy w parach oraz zajęć grupowych."
+  },
+  {
+    "slug": "maty-i-materace",
+    "name": "Maty i materace",
+    "description": "Maty do sportów walki, materace gimnastyczne i maty puzzle — wykończenie sal MMA, judo i zapasów."
+  },
+  {
+    "slug": "ringi-bokserskie",
+    "name": "Ringi bokserskie",
+    "description": "Ringi amatorskie i profesjonalne budowane na wymiar. Wycena indywidualna po ustaleniu specyfikacji."
+  },
+  {
+    "slug": "klatki-mma",
+    "name": "Klatki MMA",
+    "description": "Oktagony i klatki MMA na wymiar — konstrukcja stalowa, siatka i panele podłogowe. Wycena indywidualna."
+  },
+  {
+    "slug": "akcesoria-treningowe",
+    "name": "Akcesoria treningowe",
+    "description": "Bandaże, skakanki, drabinki i pozostałe wyposażenie uzupełniające trening."
+  },
+  {
+    "slug": "mocowania-i-stelaze",
+    "name": "Mocowania i stelaże",
+    "description": "Belki sufitowe, wysięgniki ścienne i stojaki wolnostojące do podwieszenia worków."
+  }
+]

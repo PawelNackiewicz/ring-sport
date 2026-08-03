@@ -1,11 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-    ],
-  },
+  // No `images.remotePatterns`: every product image is a local SVG under
+  // `public/products/`, so the app renders without any outbound request.
+  // `next/image` skips optimization for `.svg` sources automatically.
 };
 
 export default nextConfig;

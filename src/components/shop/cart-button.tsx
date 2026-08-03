@@ -3,9 +3,8 @@
 /* -------------------------------------------------------------------------- */
 /*  Cart button + sheet                                                       */
 /*                                                                            */
-/*  Header entry point to the cart: icon with a line-item badge, opening a    */
-/*  sheet with the cart contents. Checkout does not exist yet — the sheet     */
-/*  hands off to the contact section, matching the quote-driven sales flow.   */
+/*  Header entry point to the cart: icon with a unit-count badge, opening a    */
+/*  sheet with the contents and a hand-off to /koszyk or straight to checkout. */
 /* -------------------------------------------------------------------------- */
 
 import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
@@ -22,29 +21,26 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useCart } from "@/lib/cart/context";
-import { formatPLN } from "@/lib/products/format";
-import type { CartItem } from "@/lib/cart/types";
+import type { CartLineView } from "@/lib/db/types";
+import { formatPrice } from "@/lib/shop/money";
 
-function CartLine({ item }: { item: CartItem }) {
-  const { removeItem, setQuantity } = useCart();
+function CartLine({ item }: { item: CartLineView }) {
+  const { removeItem, setQuantity, pending } = useCart();
   const configPreview = item.configuration?.summary.slice(0, 3) ?? [];
+  const atStockLimit = item.stock !== null && item.quantity >= item.stock;
 
   return (
     <li className="flex flex-col gap-3 py-4">
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-0.5">
-          {item.href ? (
-            <SheetClose asChild>
-              <Link
-                href={item.href}
-                className="truncate text-sm font-semibold transition-colors hover:text-primary"
-              >
-                {item.name}
-              </Link>
-            </SheetClose>
-          ) : (
-            <span className="truncate text-sm font-semibold">{item.name}</span>
-          )}
+          <SheetClose asChild>
+            <Link
+              href={item.href}
+              className="truncate text-sm font-semibold transition-colors hover:text-primary"
+            >
+              {item.name}
+            </Link>
+          </SheetClose>
           {item.variantLabel ? (
             <span className="text-xs text-muted-foreground">
               {item.variantLabel}
@@ -57,7 +53,8 @@ function CartLine({ item }: { item: CartItem }) {
           size="icon"
           className="size-8 shrink-0 text-muted-foreground"
           aria-label={`Usuń ${item.name} z koszyka`}
-          onClick={() => removeItem(item.id)}
+          disabled={pending}
+          onClick={() => void removeItem(item.id)}
         >
           <Trash2 className="size-4" />
         </Button>
@@ -88,7 +85,8 @@ function CartLine({ item }: { item: CartItem }) {
             size="icon"
             className="size-8 rounded-r-none"
             aria-label="Zmniejsz ilość"
-            onClick={() => setQuantity(item.id, item.quantity - 1)}
+            disabled={pending}
+            onClick={() => void setQuantity(item.id, item.quantity - 1)}
           >
             <Minus className="size-3.5" />
           </Button>
@@ -101,16 +99,15 @@ function CartLine({ item }: { item: CartItem }) {
             size="icon"
             className="size-8 rounded-l-none"
             aria-label="Zwiększ ilość"
-            onClick={() => setQuantity(item.id, item.quantity + 1)}
+            disabled={pending || atStockLimit}
+            onClick={() => void setQuantity(item.id, item.quantity + 1)}
           >
             <Plus className="size-3.5" />
           </Button>
         </div>
         <div className="text-right">
           <p className="font-display text-base font-semibold">
-            {item.unitPrice === null
-              ? "Na zapytanie"
-              : formatPLN(item.unitPrice * item.quantity)}
+            {formatPrice(item.lineTotal)}
           </p>
           {item.isEstimate ? (
             <p className="text-[11px] text-muted-foreground">wycena wstępna</p>
@@ -122,8 +119,9 @@ function CartLine({ item }: { item: CartItem }) {
 }
 
 export function CartButton() {
-  const { items, itemCount, subtotal, hasIndicativePricing, isOpen, setOpen, clearCart } =
+  const { cart, itemsCount, isOpen, setOpen, clearCart, error, pending } =
     useCart();
+  const { items, summary, warnings } = cart;
 
   return (
     <Sheet open={isOpen} onOpenChange={setOpen}>
@@ -131,13 +129,13 @@ export function CartButton() {
         <Button
           variant="outline"
           size="icon"
-          aria-label={`Koszyk, ${itemCount} szt.`}
+          aria-label={`Koszyk, ${itemsCount} szt.`}
           className="relative"
         >
           <ShoppingCart className="size-4.5" />
-          {itemCount > 0 ? (
+          {itemsCount > 0 ? (
             <span className="absolute -top-1.5 -right-1.5 grid min-w-4.5 place-items-center rounded-full bg-primary px-1 font-mono text-[10px] font-semibold text-primary-foreground">
-              {itemCount}
+              {itemsCount}
             </span>
           ) : null}
         </Button>
@@ -148,9 +146,9 @@ export function CartButton() {
             Koszyk
           </SheetTitle>
           <SheetDescription>
-            {itemCount === 0
+            {summary.itemsCount === 0
               ? "Twój koszyk jest pusty."
-              : `Pozycje w koszyku: ${itemCount}`}
+              : `Pozycje w koszyku: ${summary.itemsCount}`}
           </SheetDescription>
         </SheetHeader>
 
@@ -162,13 +160,13 @@ export function CartButton() {
               konfiguratorze.
             </p>
             <SheetClose asChild>
-              <Button asChild variant="outline">
-                <Link href="/konfigurator">Zaprojektuj swój ring</Link>
+              <Button asChild>
+                <Link href="/sklep">Przejdź do sklepu</Link>
               </Button>
             </SheetClose>
             <SheetClose asChild>
               <Button asChild variant="outline">
-                <Link href="/konfigurator-worka">Zaprojektuj swój worek</Link>
+                <Link href="/konfigurator">Zaprojektuj swój ring</Link>
               </Button>
             </SheetClose>
           </div>
@@ -181,23 +179,58 @@ export function CartButton() {
             </ul>
 
             <div className="flex flex-col gap-4 border-t border-border p-6">
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="text-sm font-medium">Razem</span>
-                <span className="font-display text-2xl font-bold">
-                  {formatPLN(subtotal)}
-                </span>
-              </div>
-              {hasIndicativePricing ? (
-                <p className="text-xs leading-relaxed text-muted-foreground">
-                  Koszyk zawiera produkty wyceniane indywidualnie — ostateczną
-                  ofertę potwierdzimy po kontakcie.
+              {warnings.length > 0 ? (
+                <ul className="flex flex-col gap-1 rounded-md border border-border bg-card/60 p-3">
+                  {warnings.map((warning) => (
+                    <li key={warning} className="text-xs text-muted-foreground">
+                      {warning}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+
+              {error ? (
+                <p role="alert" className="text-xs text-primary">
+                  {error}
                 </p>
               ) : null}
-              {/* TODO(backend): replace with the checkout flow once orders
-                  are handled server-side. */}
+
+              <div className="flex flex-col gap-1">
+                <div className="flex items-baseline justify-between gap-3 text-sm text-muted-foreground">
+                  <span>Wartość produktów</span>
+                  <span>{formatPrice(summary.subtotal)}</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-3 text-sm text-muted-foreground">
+                  <span>Dostawa</span>
+                  <span>
+                    {summary.shippingCost === 0
+                      ? "gratis"
+                      : formatPrice(summary.shippingCost)}
+                  </span>
+                </div>
+                <div className="mt-1 flex items-baseline justify-between gap-3">
+                  <span className="text-sm font-medium">Razem</span>
+                  <span className="font-display text-2xl font-bold">
+                    {formatPrice(summary.total)}
+                  </span>
+                </div>
+              </div>
+
+              {summary.hasEstimates ? (
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  Koszyk zawiera produkty wyceniane indywidualnie — podana kwota
+                  jest wstępna, ostateczną ofertę potwierdzimy po kontakcie.
+                </p>
+              ) : null}
+
               <SheetClose asChild>
                 <Button asChild size="lg" className="w-full">
-                  <Link href="/#kontakt">Zapytaj o realizację</Link>
+                  <Link href="/zamowienie">Przejdź do zamówienia</Link>
+                </Button>
+              </SheetClose>
+              <SheetClose asChild>
+                <Button asChild variant="outline" className="w-full">
+                  <Link href="/koszyk">Zobacz koszyk</Link>
                 </Button>
               </SheetClose>
               <Button
@@ -205,7 +238,8 @@ export function CartButton() {
                 variant="ghost"
                 size="sm"
                 className="self-center text-muted-foreground"
-                onClick={clearCart}
+                disabled={pending}
+                onClick={() => void clearCart()}
               >
                 Wyczyść koszyk
               </Button>

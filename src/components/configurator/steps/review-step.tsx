@@ -16,16 +16,15 @@ import { useCart } from "@/lib/cart/context";
 import { useConfigurator } from "@/lib/configurator/context";
 import { estimatePrice } from "@/lib/configurator/pricing";
 import { summarizeConfiguration } from "@/lib/configurator/summary";
-import { configurationToCartItem } from "@/lib/configurator/to-cart-item";
 import { CONFIGURATOR_STEPS } from "@/lib/configurator/types";
 import { validateStep } from "@/lib/configurator/validation";
-import { formatPLN } from "@/lib/products/format";
+import { formatPln } from "@/lib/shop/money";
 
 import { STEP_META } from "../step-meta";
 
 export function ReviewStep() {
   const { config, goToStep, reset } = useConfigurator();
-  const { addItem, setOpen } = useCart();
+  const { addCustom, setOpen, pending } = useCart();
   const [added, setAdded] = useState(false);
 
   const sections = summarizeConfiguration(config);
@@ -38,8 +37,9 @@ export function ReviewStep() {
   );
   const canAddToCart = invalidSteps.length === 0;
 
-  const handleAddToCart = () => {
-    addItem(configurationToCartItem(config));
+  // The server prices the configuration — we only send the state.
+  const handleAddToCart = async () => {
+    await addCustom({ kind: "custom-ring", state: config });
     setAdded(true);
     setOpen(true); // show the cart sheet as confirmation
   };
@@ -124,7 +124,7 @@ export function ReviewStep() {
               className="flex items-baseline justify-between gap-3 text-sm"
             >
               <span className="text-muted-foreground">{line.label}</span>
-              <span className="shrink-0 font-mono">{formatPLN(line.amount)}</span>
+              <span className="shrink-0 font-mono">{formatPln(line.amount)}</span>
             </li>
           ))}
         </ul>
@@ -132,7 +132,7 @@ export function ReviewStep() {
         <div className="flex items-baseline justify-between gap-3">
           <span className="text-sm font-semibold">Razem (netto)</span>
           <span className="font-display text-2xl font-bold">
-            {formatPLN(estimate.total)}
+            {formatPln(estimate.total)}
           </span>
         </div>
         <p className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground">
@@ -188,8 +188,8 @@ export function ReviewStep() {
           <Button
             type="button"
             size="xl"
-            disabled={!canAddToCart}
-            onClick={handleAddToCart}
+            disabled={!canAddToCart || pending}
+            onClick={() => void handleAddToCart()}
             className="sm:self-start"
           >
             <ShoppingCart className="size-5" />

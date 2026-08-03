@@ -1,8 +1,13 @@
 /* -------------------------------------------------------------------------- */
-/*  Bag configurator → cart line item                                         */
+/*  Bag configurator → cart line                                              */
+/*                                                                            */
+/*  Pure and isomorphic — see the note in `lib/configurator/to-cart-item.ts`. */
+/*  The server re-derives this from the posted state, so the estimate cannot  */
+/*  be forged by the client.                                                  */
 /* -------------------------------------------------------------------------- */
 
-import type { CartItem } from "@/lib/cart/types";
+import type { CustomLine } from "@/lib/db/types";
+import { toGrosze } from "@/lib/shop/money";
 
 import { bagSizeLabel } from "./defaults";
 import { bagShapeOptions, optionLabel } from "./options";
@@ -15,24 +20,20 @@ import type { BagConfiguratorState } from "./types";
 export const CUSTOM_BAG_PRODUCT_ID = "custom-bag";
 
 /**
- * Serialize the finished configuration into a cart line item.
- * The full state travels as `configuration` metadata, so the backend order
- * (TODO: POST /api/orders) receives the exact factory spec.
+ * Serialize the finished configuration into a cart line.
+ * The full state travels as `configuration` metadata, so an order placed later
+ * carries the exact factory spec.
  */
-export function bagConfigurationToCartItem(
+export function bagConfigurationToCartLine(
   state: BagConfiguratorState,
-): CartItem {
+): CustomLine {
   const estimate = estimateBagPrice(state);
 
   return {
-    id: crypto.randomUUID(),
-    productId: CUSTOM_BAG_PRODUCT_ID,
     name: `Worek bokserski na wymiar — ${optionLabel(bagShapeOptions, state.bagType.bagShape).toLowerCase()}`,
     variantLabel: `${bagSizeLabel(state.dimensions)} · ok. ${effectiveWeightKg(state)} kg`,
-    // Mock estimate — flagged so the UI can label it as indicative.
-    unitPrice: estimate.total,
-    isEstimate: true,
-    quantity: 1,
+    // Mock estimate, converted to grosze. Flagged downstream as indicative.
+    unitPrice: toGrosze(estimate.total),
     href: "/konfigurator-worka",
     configuration: {
       kind: "custom-bag",

@@ -4,34 +4,37 @@ import { LocaleLink as Link } from "@/components/shared/locale-link";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { ProductImage } from "@/components/shared/product-image";
-import { priceLabel } from "@/lib/products/format";
-import type { Product } from "@/lib/products/types";
+import type { Product } from "@/lib/db/types";
+import { badgeTag, priceLabel } from "@/lib/shop/product-display";
 
 export function ProductCard({
   product,
-  priority,
+  eager,
 }: {
   product: Product;
-  priority?: boolean;
+  /** Load the image immediately — set on the first row of a grid. */
+  eager?: boolean;
 }) {
   const href = `/sklep/${product.slug}`;
   const cover = product.images[0];
+  const badge = badgeTag(product);
+  const isQuote = product.pricingMode === "quote";
 
   return (
     <Card className="group gap-0 overflow-hidden py-0 transition-colors hover:border-primary/50">
       <Link href={href} className="relative block" aria-label={product.name}>
         <ProductImage
-          src={cover.url}
-          alt={cover.alt}
-          priority={priority}
+          src={cover}
+          alt={product.name}
+          eager={eager}
           className="aspect-[4/3] w-full border-b border-border"
         />
-        {product.badge ? (
+        {badge ? (
           <Badge
             variant="secondary"
             className="absolute left-3 top-3 uppercase tracking-wide"
           >
-            {product.badge}
+            {badge}
           </Badge>
         ) : null}
       </Link>
@@ -48,7 +51,7 @@ export function ProductCard({
       </CardContent>
 
       <CardFooter className="flex items-center justify-between gap-3 border-t border-border py-4">
-        {product.priceOnRequest ? (
+        {isQuote ? (
           <span className="flex items-center gap-1.5 text-sm font-medium text-primary">
             <Phone className="size-4" />
             {priceLabel(product)}
