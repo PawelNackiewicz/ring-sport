@@ -1,33 +1,39 @@
 import type { NextRequest } from "next/server";
-import { jsonError, jsonList, jsonServerError } from "@/lib/products/http";
-import {
-  getCategoryBySlug,
-  parseProductQuery,
-  queryProducts,
-} from "@/lib/products/service";
 
-// GET /api/categories/[slug]/products — products within a category.
-// Honours the same sort/featured/pagination query params as /api/products;
-// the category filter is taken from the path, not the query string.
-export async function GET(
-  request: NextRequest,
-  { params }: { params: Promise<{ slug: string }> },
-): Promise<Response> {
-  try {
-    const { slug } = await params;
+import { apiErrors } from "@/lib/api/errors";
+import { parseParam, parseQuery, route } from "@/lib/api/handler";
+import { ok } from "@/lib/api/response";
+import { categoriesRepo, productsRepo } from "@/lib/db/repositories/products";
+import { productQueryInput, productQuerySchema } from "@/lib/validation/catalog";
 
-    if (!getCategoryBySlug(slug)) {
-      return jsonError("Category not found", 404);
-    }
+// GET /api/categories/[slug]/products — products within one category.
+// Accepts the same query params as /api/products; the category comes from the
+// path and overrides any `category` in the query string.
+export const GET = route(
+  async (
+    request: NextRequest,
+    context: RouteContext<"/api/categories/[slug]/products">,
+  ) => {
+    const { slug } = await context.params;
+    const categorySlug = parseParam(slug, "slug");
 
-    const parsed = parseProductQuery(request.nextUrl.searchParams);
-    if (!parsed.ok) {
-      return jsonError(parsed.error, 400);
-    }
+    const category = await categoriesRepo.findBySlug(categorySlug);
+    if (!category) throw apiErrors.notFound("Nie znaleziono kategorii.");
 
-    return jsonList(queryProducts({ ...parsed.value, category: slug }));
-  } catch (error) {
-    console.error("GET /api/categories/[slug]/products failed:", error);
-    return jsonServerError();
-  }
-}
+    const query = parseQuery(
+      productQueryInput(request.nextUrl.searchParams),
+      productQuerySchema,
+    );
+
+    const page = await productsRepo.search({ ...query, category: categorySlug });
+
+    return ok(page.items, {
+      meta: {
+        page: page.page,
+        perPage: page.perPage,
+        total: page.total,
+        totalPages: page.totalPages,
+      },
+    });
+  },
+);

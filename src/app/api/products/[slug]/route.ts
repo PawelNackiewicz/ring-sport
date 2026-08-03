@@ -1,20 +1,23 @@
-import { jsonError, jsonItem, jsonServerError } from "@/lib/products/http";
-import { getProductBySlug } from "@/lib/products/service";
+import type { NextRequest } from "next/server";
 
-// GET /api/products/[slug] — single product by slug.
-export async function GET(
-  _request: Request,
-  { params }: { params: Promise<{ slug: string }> },
-): Promise<Response> {
-  try {
-    const { slug } = await params;
-    const product = getProductBySlug(slug);
-    if (!product) {
-      return jsonError("Product not found", 404);
-    }
-    return jsonItem(product);
-  } catch (error) {
-    console.error("GET /api/products/[slug] failed:", error);
-    return jsonServerError();
-  }
-}
+import { apiErrors } from "@/lib/api/errors";
+import { parseParam, route } from "@/lib/api/handler";
+import { ok } from "@/lib/api/response";
+import { productsRepo } from "@/lib/db/repositories/products";
+
+/** Number of same-category suggestions returned alongside the product. */
+const RELATED_COUNT = 4;
+
+// GET /api/products/[slug] — one product plus related items.
+export const GET = route(
+  async (_request: NextRequest, context: RouteContext<"/api/products/[slug]">) => {
+    const { slug } = await context.params;
+
+    const product = await productsRepo.findBySlug(parseParam(slug, "slug"));
+    if (!product) throw apiErrors.notFound("Nie znaleziono produktu.");
+
+    const related = await productsRepo.findRelated(product, RELATED_COUNT);
+
+    return ok({ product, related });
+  },
+);
